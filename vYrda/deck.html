@@ -2,607 +2,347 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>vYrda — Investor Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --green: #16a34a; --gl: #4ade80; --bg: #141414; --bar: rgba(11,11,11,.96); }
+  html, body { width:100%; height:100%; background:var(--bg); font-family:'Outfit',sans-serif; color:#fff; overflow:hidden; user-select:none; }
 
-  :root {
-    --green: #16a34a;
-    --green-light: #4ade80;
-    --ink: #0a0a0a;
-    --white: #ffffff;
-    --bg: #f5f5f2;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-  }
+  /* TOP BAR */
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:100; height:52px; background:var(--bar); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.06); display:flex; align-items:center; padding:0 16px; gap:10px; }
+  .tb-brand { font-family:'DM Serif Display',serif; font-size:1.05rem; color:#fff; letter-spacing:-.02em; text-decoration:none; flex-shrink:0; }
+  .tb-brand span { color:var(--gl); }
+  .tb-divider { width:1px; height:18px; background:rgba(255,255,255,.1); flex-shrink:0; }
+  .tb-badge { font-family:'DM Mono',monospace; font-size:.63rem; color:rgba(255,255,255,.28); letter-spacing:.07em; text-transform:uppercase; flex-shrink:0; }
+  .tb-spacer { flex:1; }
 
-  html, body {
-    height: 100%;
-    background: var(--ink);
-    color: var(--white);
-    font-family: 'Outfit', sans-serif;
-    overflow: hidden;
-  }
+  .tb-group { display:flex; align-items:center; gap:3px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:3px; }
+  .tb-btn { width:34px; height:34px; border-radius:8px; background:transparent; border:none; cursor:pointer; color:rgba(255,255,255,.5); display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s; flex-shrink:0; }
+  .tb-btn:hover:not(:disabled) { background:rgba(255,255,255,.1); color:#fff; }
+  .tb-btn:disabled { opacity:.2; cursor:default; }
+  .tb-btn svg { width:15px; height:15px; }
+  .tb-page { font-family:'DM Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.4); padding:0 6px; min-width:50px; text-align:center; }
 
-  /* ── TOP BAR ── */
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    height: 56px;
-    background: rgba(10,10,10,.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 20px;
-    gap: 16px;
-  }
+  .btn-fs { display:flex; align-items:center; gap:6px; padding:7px 13px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:9px; color:rgba(255,255,255,.7); cursor:pointer; font-family:'Outfit',sans-serif; font-size:.8rem; font-weight:500; transition:background .15s,color .15s; flex-shrink:0; }
+  .btn-fs:hover { background:rgba(255,255,255,.14); color:#fff; }
+  .btn-fs svg { width:14px; height:14px; }
 
-  .tb-brand {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none;
-  }
-  .tb-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.1rem; color: var(--white);
-    letter-spacing: -.02em;
-  }
-  .tb-logo span { color: var(--green-light); }
-  .tb-sep { width: 1px; height: 20px; background: rgba(255,255,255,.12); }
-  .tb-label {
-    font-family: 'DM Mono', monospace;
-    font-size: .68rem; color: rgba(255,255,255,.35);
-    letter-spacing: .08em; text-transform: uppercase;
-  }
+  .btn-dl { display:flex; align-items:center; gap:6px; padding:7px 13px; background:var(--green); border:none; border-radius:9px; color:#fff; cursor:pointer; font-family:'Outfit',sans-serif; font-size:.8rem; font-weight:500; text-decoration:none; transition:background .15s,transform .1s; flex-shrink:0; white-space:nowrap; }
+  .btn-dl:hover { background:#15803d; transform:translateY(-1px); }
+  .btn-dl svg { width:13px; height:13px; }
 
-  .tb-controls {
-    display: flex; align-items: center; gap: 8px;
-  }
+  /* STAGE */
+  .stage { position:fixed; top:52px; bottom:56px; left:0; right:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--bg); }
+  .stage canvas { display:block; border-radius:4px; box-shadow:0 12px 60px rgba(0,0,0,.65); transition:opacity .18s; max-width:100%; max-height:100%; }
+  .stage canvas.fading { opacity:0; }
 
-  .tb-nav {
-    display: flex; align-items: center; gap: 4px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 10px;
-    padding: 4px;
-  }
-  .tb-btn {
-    width: 32px; height: 32px; border-radius: 7px;
-    background: transparent; border: none; cursor: pointer;
-    color: rgba(255,255,255,.55);
-    display: flex; align-items: center; justify-content: center;
-    transition: background .15s, color .15s;
-    font-size: .95rem;
-  }
-  .tb-btn:hover { background: rgba(255,255,255,.1); color: var(--white); }
-  .tb-btn:disabled { opacity: .25; cursor: default; }
-  .tb-btn:disabled:hover { background: transparent; color: rgba(255,255,255,.55); }
+  .click-zone { position:absolute; top:0; bottom:0; width:18%; z-index:10; cursor:pointer; display:flex; align-items:center; }
+  .click-zone.left { left:0; justify-content:flex-start; padding-left:14px; }
+  .click-zone.right { right:0; justify-content:flex-end; padding-right:14px; }
+  .arrow-circle { width:42px; height:42px; border-radius:50%; background:rgba(0,0,0,.45); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); font-size:1.3rem; opacity:0; transition:opacity .2s; }
+  .stage:hover .arrow-circle { opacity:1; }
+  .arrow-circle:hover { background:rgba(0,0,0,.7); color:#fff; }
 
-  .tb-page-info {
-    font-family: 'DM Mono', monospace;
-    font-size: .72rem; color: rgba(255,255,255,.5);
-    min-width: 60px; text-align: center;
-    padding: 0 8px;
-  }
+  /* FIT BUTTON (floating bottom-right of stage) */
+  .btn-fit { position:absolute; bottom:12px; right:12px; z-index:20; width:36px; height:36px; border-radius:9px; background:rgba(0,0,0,.5); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.5); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s; }
+  .btn-fit:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .btn-fit svg { width:15px; height:15px; }
 
-  .tb-zoom {
-    display: flex; align-items: center; gap: 4px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 10px;
-    padding: 4px;
-  }
-  .zoom-label {
-    font-family: 'DM Mono', monospace;
-    font-size: .68rem; color: rgba(255,255,255,.35);
-    min-width: 38px; text-align: center;
-  }
+  /* LOADING */
+  .loading { position:fixed; inset:52px 0 56px 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:var(--bg); z-index:50; }
+  .loading.hidden { display:none; }
+  .spinner { width:32px; height:32px; border:2px solid rgba(255,255,255,.07); border-top-color:var(--gl); border-radius:50%; animation:spin .7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .load-text { font-family:'DM Mono',monospace; font-size:.72rem; color:rgba(255,255,255,.28); }
 
-  .tb-download {
-    display: flex; align-items: center; gap: 7px;
-    padding: 8px 16px;
-    background: var(--green);
-    border: none; border-radius: 10px;
-    color: var(--white); cursor: pointer;
-    font-family: 'Outfit', sans-serif;
-    font-size: .82rem; font-weight: 500;
-    text-decoration: none;
-    transition: background .15s, transform .1s;
-    white-space: nowrap;
-  }
-  .tb-download:hover { background: #15803d; transform: translateY(-1px); }
+  /* BOTTOM BAR */
+  .bottombar { position:fixed; bottom:0; left:0; right:0; height:56px; background:var(--bar); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,.06); display:flex; align-items:center; padding:0 20px; gap:16px; }
+  .bb-info { font-family:'DM Mono',monospace; font-size:.63rem; color:rgba(255,255,255,.22); white-space:nowrap; flex-shrink:0; }
+  .progress-wrap { flex:1; height:4px; background:rgba(255,255,255,.07); border-radius:2px; cursor:pointer; }
+  .progress-bar { height:100%; background:var(--gl); border-radius:2px; transition:width .25s ease; pointer-events:none; }
 
-  /* ── CANVAS AREA ── */
-  .viewer {
-    position: fixed;
-    top: 56px; bottom: 52px; left: 0; right: 0;
-    overflow-y: auto; overflow-x: hidden;
-    background: #1a1a1a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 16px;
-    gap: 12px;
-    scroll-behavior: smooth;
-  }
+  /* FULLSCREEN OVERLAY (fallback) */
+  .fs-overlay { display:none; position:fixed; inset:0; z-index:500; background:#000; flex-direction:column; align-items:center; justify-content:center; }
+  .fs-overlay.on { display:flex; }
+  .fs-overlay canvas { max-width:100vw; max-height:100vh; display:block; }
+  .fs-top { position:absolute; top:0; left:0; right:0; height:50px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; background:rgba(0,0,0,.7); backdrop-filter:blur(10px); }
+  .fs-nav { display:flex; align-items:center; gap:4px; }
+  .fs-btn { width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.7); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.1rem; transition:background .15s; }
+  .fs-btn:hover { background:rgba(255,255,255,.18); color:#fff; }
+  .fs-info { font-family:'DM Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.35); }
+  .fs-close { padding:7px 14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); border-radius:8px; color:rgba(255,255,255,.7); cursor:pointer; font-family:'Outfit',sans-serif; font-size:.8rem; transition:background .15s; }
+  .fs-close:hover { background:rgba(255,255,255,.18); color:#fff; }
 
-  .page-wrap {
-    position: relative;
-    max-width: 100%;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 8px 40px rgba(0,0,0,.5);
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s;
-    flex-shrink: 0;
-  }
-  .page-wrap:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 60px rgba(0,0,0,.6);
-  }
-  .page-wrap canvas { display: block; }
+  /* Native fullscreen: hide chrome */
+  :fullscreen .topbar, :fullscreen .bottombar { display:none!important; }
+  :fullscreen .stage { top:0!important; bottom:0!important; }
+  :-webkit-full-screen .topbar, :-webkit-full-screen .bottombar { display:none!important; }
+  :-webkit-full-screen .stage { top:0!important; bottom:0!important; }
 
-  .page-num-badge {
-    position: absolute; bottom: 8px; right: 10px;
-    font-family: 'DM Mono', monospace;
-    font-size: .6rem; color: rgba(255,255,255,.3);
-    pointer-events: none;
-  }
-
-  /* ── LOADING ── */
-  .loading {
-    position: fixed; inset: 56px 0 52px 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 20px;
-    background: #1a1a1a;
-    z-index: 50;
-  }
-  .loading.hidden { display: none; }
-
-  .spinner {
-    width: 36px; height: 36px;
-    border: 2px solid rgba(255,255,255,.08);
-    border-top-color: var(--green-light);
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .loading-text {
-    font-family: 'DM Mono', monospace;
-    font-size: .75rem; color: rgba(255,255,255,.3);
-    letter-spacing: .06em;
-  }
-  .loading-progress {
-    font-family: 'DM Mono', monospace;
-    font-size: .65rem; color: rgba(255,255,255,.2);
-  }
-
-  /* ── BOTTOM BAR ── */
-  .bottombar {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    height: 52px;
-    background: rgba(10,10,10,.92);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(255,255,255,.07);
-    display: flex; align-items: center; justify-content: center;
-    gap: 24px;
-    padding: 0 20px;
-  }
-
-  .progress-track {
-    flex: 1; max-width: 400px;
-    height: 3px; background: rgba(255,255,255,.08);
-    border-radius: 2px; cursor: pointer;
-    position: relative;
-  }
-  .progress-fill {
-    height: 100%; background: var(--green-light);
-    border-radius: 2px;
-    transition: width .3s ease;
-  }
-
-  .bb-text {
-    font-family: 'DM Mono', monospace;
-    font-size: .68rem; color: rgba(255,255,255,.3);
-    white-space: nowrap;
-  }
-
-  /* ── FULLSCREEN OVERLAY ── */
-  .fs-overlay {
-    display: none;
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,.96);
-    flex-direction: column;
-    align-items: center; justify-content: center;
-  }
-  .fs-overlay.active { display: flex; }
-  .fs-overlay canvas { max-width: 100vw; max-height: calc(100vh - 60px); object-fit: contain; }
-  .fs-close {
-    position: absolute; top: 16px; right: 20px;
-    background: rgba(255,255,255,.1); border: none;
-    color: var(--white); cursor: pointer;
-    width: 40px; height: 40px; border-radius: 10px;
-    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
-    transition: background .15s;
-  }
-  .fs-close:hover { background: rgba(255,255,255,.2); }
-  .fs-nav-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: rgba(255,255,255,.08); border: none;
-    color: var(--white); cursor: pointer;
-    width: 48px; height: 48px; border-radius: 12px;
-    font-size: 1.4rem; display: flex; align-items: center; justify-content: center;
-    transition: background .15s;
-  }
-  .fs-nav-btn:hover { background: rgba(255,255,255,.15); }
-  .fs-prev { left: 20px; }
-  .fs-next { right: 20px; }
-
-  /* ── MOBILE ── */
-  @media (max-width: 600px) {
-    .tb-zoom, .tb-download span { display: none; }
-    .tb-download { padding: 8px 12px; }
-    .tb-label { display: none; }
-    .tb-sep { display: none; }
+  @media (max-width:540px) {
+    .tb-badge,.tb-divider { display:none; }
+    .btn-fs span,.btn-dl span { display:none; }
+    .btn-fs,.btn-dl { padding:7px 10px; }
   }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
 <header class="topbar">
-  <a href="index.html" class="tb-brand">
-    <div class="tb-logo">v<span>Y</span>rda</div>
-    <div class="tb-sep"></div>
-    <div class="tb-label">Investor Deck · Pre-Seed $298K</div>
-  </a>
+  <a href="index.html" class="tb-brand">v<span>Y</span>rda</a>
+  <div class="tb-divider"></div>
+  <div class="tb-badge">Investor Deck · Pre-Seed $298K</div>
+  <div class="tb-spacer"></div>
 
-  <div class="tb-controls">
-    <div class="tb-nav">
-      <button class="tb-btn" id="btnFirst" title="First page">⟪</button>
-      <button class="tb-btn" id="btnPrev" title="Previous">‹</button>
-      <div class="tb-page-info"><span id="curPage">1</span> / <span id="totPages">—</span></div>
-      <button class="tb-btn" id="btnNext" title="Next">›</button>
-      <button class="tb-btn" id="btnLast" title="Last page">⟫</button>
-    </div>
-
-    <div class="tb-zoom">
-      <button class="tb-btn" id="btnZoomOut" title="Zoom out">−</button>
-      <div class="zoom-label" id="zoomLabel">100%</div>
-      <button class="tb-btn" id="btnZoomIn" title="Zoom in">+</button>
-    </div>
-
-    <a href="pitch.pdf" download="vYrda_Pitch_Deck.pdf" class="tb-download">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-      </svg>
-      <span>Download PDF</span>
-    </a>
+  <!-- Page nav -->
+  <div class="tb-group">
+    <button class="tb-btn" id="btnFirst" title="First">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+    </button>
+    <button class="tb-btn" id="btnPrev" title="Prev ←">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="tb-page"><span id="curPage">1</span>&thinsp;/&thinsp;<span id="totPages">—</span></div>
+    <button class="tb-btn" id="btnNext" title="Next →">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="tb-btn" id="btnLast" title="Last">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+    </button>
   </div>
+
+  <!-- Zoom -->
+  <div class="tb-group">
+    <button class="tb-btn" id="btnZoomOut" title="Zoom out −">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    </button>
+    <div class="tb-page" id="zoomLabel">Fit</div>
+    <button class="tb-btn" id="btnZoomIn" title="Zoom in +">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    </button>
+  </div>
+
+  <!-- Fullscreen -->
+  <button class="btn-fs" id="btnFS" title="Fullscreen (F)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    <span>Fullscreen</span>
+  </button>
+
+  <!-- Download -->
+  <a href="pitch.pdf" download="vYrda_Pitch_Deck.pdf" class="btn-dl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Download</span>
+  </a>
 </header>
 
 <!-- LOADING -->
 <div class="loading" id="loading">
   <div class="spinner"></div>
-  <div class="loading-text">Loading deck...</div>
-  <div class="loading-progress" id="loadProgress"></div>
+  <div class="load-text" id="loadText">Loading deck…</div>
 </div>
 
-<!-- VIEWER -->
-<div class="viewer" id="viewer"></div>
+<!-- STAGE -->
+<div class="stage" id="stage">
+  <div class="click-zone left" id="clickPrev"><div class="arrow-circle">‹</div></div>
+  <canvas id="mainCanvas"></canvas>
+  <div class="click-zone right" id="clickNext"><div class="arrow-circle">›</div></div>
+  <button class="btn-fit" id="btnFit" title="Fit to screen (0)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+  </button>
+</div>
 
 <!-- BOTTOM BAR -->
 <footer class="bottombar">
-  <div class="bb-text" id="bbLeft">vYrda</div>
-  <div class="progress-track" id="progressTrack">
-    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  <div class="bb-info">vYrda · Confidential</div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
   </div>
-  <div class="bb-text" id="bbRight">Confidential · Pre-Seed 2025</div>
+  <div class="bb-info">Pre-Seed 2025</div>
 </footer>
 
-<!-- FULLSCREEN OVERLAY -->
+<!-- FULLSCREEN FALLBACK OVERLAY -->
 <div class="fs-overlay" id="fsOverlay">
-  <button class="fs-close" id="fsClose">✕</button>
-  <button class="fs-nav-btn fs-prev" id="fsPrev">‹</button>
+  <div class="fs-top">
+    <div class="fs-nav">
+      <button class="fs-btn" id="fsPrev">‹</button>
+      <div class="fs-info" id="fsInfo">1 / —</div>
+      <button class="fs-btn" id="fsNext">›</button>
+    </div>
+    <div class="fs-info" style="color:rgba(255,255,255,.5)">vYrda · Investor Deck</div>
+    <button class="fs-close" id="fsClose">✕ Exit</button>
+  </div>
   <canvas id="fsCanvas"></canvas>
-  <button class="fs-nav-btn fs-next" id="fsNext">›</button>
 </div>
 
-<!-- PDF.js from CDN (works offline too via fallback) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-(function() {
+(function(){
   'use strict';
-
-  const PDFJS = window.pdfjsLib;
-  PDFJS.GlobalWorkerOptions.workerSrc =
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
     'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-  const PDF_URL = 'pitch.pdf';
-  const SCALE_STEP = 0.25;
-  const SCALE_MIN = 0.5;
-  const SCALE_MAX = 3.0;
+  const DPR = Math.min(window.devicePixelRatio||1, 2);
+  let pdf=null, total=0, cur=1, fitScale=1, manualScale=null, busy=false, pageCache={};
+  let fsPage=1, fsOpen=false;
 
-  let pdfDoc = null;
-  let totalPages = 0;
-  let currentPage = 1;
-  let scale = 1.2;
-  let rendering = false;
-  let canvases = [];
-  let fsPage = 1;
+  const $  = id => document.getElementById(id);
+  const mainCanvas = $('mainCanvas');
+  const ctx = mainCanvas.getContext('2d');
+  const fsCanvas = $('fsCanvas');
+  const fsCtx = fsCanvas.getContext('2d');
 
-  // DOM refs
-  const viewer      = document.getElementById('viewer');
-  const loading     = document.getElementById('loading');
-  const loadProg    = document.getElementById('loadProgress');
-  const curPageEl   = document.getElementById('curPage');
-  const totPagesEl  = document.getElementById('totPages');
-  const zoomLabel   = document.getElementById('zoomLabel');
-  const progressFill= document.getElementById('progressFill');
-  const fsOverlay   = document.getElementById('fsOverlay');
-  const fsCanvas    = document.getElementById('fsCanvas');
-
-  // Detect best initial scale based on screen width
-  function calcInitialScale() {
-    const vw = window.innerWidth;
-    if (vw < 480)  return 0.7;
-    if (vw < 768)  return 0.9;
-    if (vw < 1024) return 1.0;
-    return 1.2;
-  }
-  scale = calcInitialScale();
-
-  // ── LOAD PDF ──
-  async function loadPDF() {
+  /* LOAD */
+  async function init(){
     try {
-      const loadingTask = PDFJS.getDocument({
-        url: PDF_URL,
-        disableStream: false,
-      });
-
-      loadingTask.onProgress = ({ loaded, total }) => {
-        if (total) {
-          const pct = Math.round(loaded / total * 100);
-          loadProg.textContent = `${pct}%`;
-        }
-      };
-
-      pdfDoc = await loadingTask.promise;
-      totalPages = pdfDoc.numPages;
-      totPagesEl.textContent = totalPages;
-
-      // Render all pages
-      await renderAllPages();
-
-      loading.classList.add('hidden');
-      updateNav();
-      updateProgress();
-
-      // Auto-scroll observer to track current page
-      setupScrollObserver();
-
-    } catch (err) {
-      loading.innerHTML = `
-        <div style="text-align:center;padding:40px 20px">
-          <div style="font-size:2rem;margin-bottom:16px">⚠️</div>
-          <div style="font-family:'DM Mono',monospace;font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:8px">Could not load PDF</div>
-          <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.2)">${err.message}</div>
-          <a href="pitch.pdf" style="display:inline-block;margin-top:20px;padding:10px 20px;background:#16a34a;color:#fff;border-radius:8px;text-decoration:none;font-size:.85rem">Download directly</a>
-        </div>`;
+      const task = pdfjsLib.getDocument('pitch.pdf');
+      task.onProgress = ({loaded,total:t})=>{ if(t) $('loadText').textContent=`Loading… ${Math.round(loaded/t*100)}%`; };
+      pdf = await task.promise;
+      total = pdf.numPages;
+      $('totPages').textContent = total;
+      $('loading').classList.add('hidden');
+      await render(1);
+      prefetch(1);
+    } catch(e){
+      $('loadText').innerHTML = `Failed to load PDF. <a href="pitch.pdf" style="color:#4ade80">Download ↓</a>`;
     }
   }
 
-  async function renderAllPages() {
-    viewer.innerHTML = '';
-    canvases = [];
+  async function getPage(n){ if(!pageCache[n]) pageCache[n]=await pdf.getPage(n); return pageCache[n]; }
+  function prefetch(n){ if(n<total) getPage(n+1); if(n>1) getPage(n-1); }
 
-    for (let i = 1; i <= totalPages; i++) {
-      loadProg.textContent = `Rendering ${i} / ${totalPages}`;
+  /* RENDER */
+  async function render(n, fade=true){
+    if(busy) return; busy=true;
+    cur=n; updateUI();
+    if(fade){ mainCanvas.classList.add('fading'); await sleep(60); }
 
-      const page = await pdfDoc.getPage(i);
-      const viewport = page.getViewport({ scale });
+    const page = await getPage(n);
+    const stageW = $('stage').clientWidth  - 32;
+    const stageH = $('stage').clientHeight - 32;
+    const vp0 = page.getViewport({scale:1});
+    fitScale = Math.min(stageW/vp0.width, stageH/vp0.height);
+    const scale = manualScale!==null ? manualScale : fitScale;
+    const vp = page.getViewport({scale});
 
-      const wrap = document.createElement('div');
-      wrap.className = 'page-wrap';
-      wrap.dataset.page = i;
+    mainCanvas.width  = vp.width*DPR; mainCanvas.height = vp.height*DPR;
+    mainCanvas.style.width=vp.width+'px'; mainCanvas.style.height=vp.height+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    await page.render({canvasContext:ctx,viewport:vp}).promise;
+    mainCanvas.classList.remove('fading');
+    updateZoom(); busy=false;
+  }
 
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width  = viewport.width;
-      canvas.height = viewport.height;
-      canvas.style.width  = viewport.width  + 'px';
-      canvas.style.height = viewport.height + 'px';
+  function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
-      // HiDPI
-      const dpr = window.devicePixelRatio || 1;
-      if (dpr > 1) {
-        canvas.width  = viewport.width  * dpr;
-        canvas.height = viewport.height * dpr;
-        canvas.style.width  = viewport.width  + 'px';
-        canvas.style.height = viewport.height + 'px';
-        ctx.scale(dpr, dpr);
+  function updateUI(){
+    $('curPage').textContent=cur;
+    $('btnFirst').disabled=$('btnPrev').disabled=(cur<=1);
+    $('btnNext').disabled=$('btnLast').disabled=(cur>=total);
+    const pct=total>1?((cur-1)/(total-1))*100:100;
+    $('progressBar').style.width=pct+'%';
+  }
+  function updateZoom(){
+    const s=manualScale!==null?manualScale:fitScale;
+    $('zoomLabel').textContent=Math.round(s*100)+'%';
+  }
+
+  async function goTo(n){
+    n=Math.max(1,Math.min(total,n));
+    if(n===cur||busy) return;
+    await render(n); prefetch(n);
+  }
+  async function zoomBy(d){
+    const base=manualScale!==null?manualScale:fitScale;
+    manualScale=Math.max(0.3,Math.min(4,Math.round((base+d)*100)/100));
+    await render(cur,false);
+  }
+  async function fitNow(){ manualScale=null; await render(cur,false); }
+
+  /* FULLSCREEN — native first */
+  function canNative(){
+    return !!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+  }
+  function toggleFS(){
+    if(canNative()){
+      if(!document.fullscreenElement && !document.webkitFullscreenElement){
+        (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+      } else {
+        (document.exitFullscreen||document.webkitExitFullscreen).call(document);
       }
-
-      await page.render({ canvasContext: ctx, viewport }).promise;
-
-      const badge = document.createElement('div');
-      badge.className = 'page-num-badge';
-      badge.textContent = i;
-
-      wrap.appendChild(canvas);
-      wrap.appendChild(badge);
-
-      // Click to fullscreen
-      wrap.addEventListener('click', () => openFullscreen(i));
-
-      viewer.appendChild(wrap);
-      canvases.push({ wrap, canvas });
+    } else {
+      openFallbackFS(cur);
     }
   }
-
-  // ── SCROLL OBSERVER ──
-  function setupScrollObserver() {
-    const obs = new IntersectionObserver((entries) => {
-      let best = null, bestRatio = 0;
-      entries.forEach(e => {
-        if (e.intersectionRatio > bestRatio) {
-          bestRatio = e.intersectionRatio;
-          best = e.target;
-        }
-      });
-      if (best) {
-        currentPage = parseInt(best.dataset.page);
-        updateNav();
-        updateProgress();
-      }
-    }, { root: viewer, threshold: Array.from({length: 21}, (_,i) => i*0.05) });
-
-    canvases.forEach(({ wrap }) => obs.observe(wrap));
-  }
-
-  // ── NAVIGATION ──
-  function goToPage(n) {
-    n = Math.max(1, Math.min(totalPages, n));
-    currentPage = n;
-    const wrap = viewer.querySelector(`[data-page="${n}"]`);
-    if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    updateNav();
-    updateProgress();
-  }
-
-  function updateNav() {
-    curPageEl.textContent = currentPage;
-    document.getElementById('btnFirst').disabled = currentPage <= 1;
-    document.getElementById('btnPrev').disabled  = currentPage <= 1;
-    document.getElementById('btnNext').disabled  = currentPage >= totalPages;
-    document.getElementById('btnLast').disabled  = currentPage >= totalPages;
-  }
-
-  function updateProgress() {
-    const pct = totalPages > 1 ? ((currentPage - 1) / (totalPages - 1)) * 100 : 100;
-    progressFill.style.width = pct + '%';
-  }
-
-  // ── ZOOM ──
-  async function applyZoom() {
-    zoomLabel.textContent = Math.round(scale * 100) + '%';
-    if (pdfDoc) {
-      const scrollRatio = viewer.scrollTop / (viewer.scrollHeight || 1);
-      await renderAllPages();
-      viewer.scrollTop = scrollRatio * viewer.scrollHeight;
-      setupScrollObserver();
-    }
-  }
-
-  // ── FULLSCREEN ──
-  async function openFullscreen(pageNum) {
-    fsPage = pageNum;
-    await renderFsPage();
-    fsOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  async function renderFsPage() {
-    const page = await pdfDoc.getPage(fsPage);
-    const maxW = window.innerWidth * 0.95;
-    const maxH = (window.innerHeight - 60) * 0.95;
-    const vpBase = page.getViewport({ scale: 1 });
-    const fsScale = Math.min(maxW / vpBase.width, maxH / vpBase.height);
-    const viewport = page.getViewport({ scale: fsScale });
-
-    const dpr = window.devicePixelRatio || 1;
-    fsCanvas.width  = viewport.width  * dpr;
-    fsCanvas.height = viewport.height * dpr;
-    fsCanvas.style.width  = viewport.width  + 'px';
-    fsCanvas.style.height = viewport.height + 'px';
-
-    const ctx = fsCanvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-    await page.render({ canvasContext: ctx, viewport }).promise;
-  }
-
-  function closeFullscreen() {
-    fsOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  // ── EVENT LISTENERS ──
-  document.getElementById('btnFirst').addEventListener('click', () => goToPage(1));
-  document.getElementById('btnPrev').addEventListener('click',  () => goToPage(currentPage - 1));
-  document.getElementById('btnNext').addEventListener('click',  () => goToPage(currentPage + 1));
-  document.getElementById('btnLast').addEventListener('click',  () => goToPage(totalPages));
-
-  document.getElementById('btnZoomIn').addEventListener('click', async () => {
-    if (scale < SCALE_MAX) { scale = Math.min(SCALE_MAX, scale + SCALE_STEP); await applyZoom(); }
-  });
-  document.getElementById('btnZoomOut').addEventListener('click', async () => {
-    if (scale > SCALE_MIN) { scale = Math.max(SCALE_MIN, scale - SCALE_STEP); await applyZoom(); }
+  // On native fullscreen change: re-fit
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>{
+    document.addEventListener(ev,()=>{ setTimeout(()=>{ manualScale=null; render(cur,false); },120); });
   });
 
-  // Progress bar click
-  document.getElementById('progressTrack').addEventListener('click', (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = (e.clientX - rect.left) / rect.width;
-    goToPage(Math.round(ratio * (totalPages - 1)) + 1);
-  });
+  /* FALLBACK FULLSCREEN */
+  async function openFallbackFS(n){
+    fsPage=n; fsOpen=true;
+    $('fsOverlay').classList.add('on');
+    await renderFS(n);
+  }
+  async function renderFS(n){
+    const page=await getPage(n);
+    const vp0=page.getViewport({scale:1});
+    const scl=Math.min(window.innerWidth/vp0.width,(window.innerHeight-50)/vp0.height)*0.97;
+    const vp=page.getViewport({scale:scl});
+    fsCanvas.width=vp.width*DPR; fsCanvas.height=vp.height*DPR;
+    fsCanvas.style.width=vp.width+'px'; fsCanvas.style.height=vp.height+'px';
+    fsCtx.setTransform(DPR,0,0,DPR,0,0);
+    await page.render({canvasContext:fsCtx,viewport:vp}).promise;
+    $('fsInfo').textContent=`${n} / ${total}`;
+  }
+  $('fsClose').onclick=()=>{ $('fsOverlay').classList.remove('on'); fsOpen=false; };
+  $('fsPrev').onclick=async()=>{ if(fsPage>1){ fsPage--; await renderFS(fsPage); } };
+  $('fsNext').onclick=async()=>{ if(fsPage<total){ fsPage++; await renderFS(fsPage); } };
 
-  // Fullscreen controls
-  document.getElementById('fsClose').addEventListener('click', closeFullscreen);
-  document.getElementById('fsPrev').addEventListener('click', async () => {
-    if (fsPage > 1) { fsPage--; await renderFsPage(); }
-  });
-  document.getElementById('fsNext').addEventListener('click', async () => {
-    if (fsPage < totalPages) { fsPage++; await renderFsPage(); }
-  });
-  fsOverlay.addEventListener('click', (e) => {
-    if (e.target === fsOverlay) closeFullscreen();
-  });
+  /* EVENTS */
+  $('btnFirst').onclick=()=>goTo(1);
+  $('btnPrev').onclick=()=>goTo(cur-1);
+  $('btnNext').onclick=()=>goTo(cur+1);
+  $('btnLast').onclick=()=>goTo(total);
+  $('btnZoomIn').onclick=()=>zoomBy(+0.15);
+  $('btnZoomOut').onclick=()=>zoomBy(-0.15);
+  $('btnFit').onclick=fitNow;
+  $('btnFS').onclick=toggleFS;
+  $('clickPrev').onclick=()=>goTo(cur-1);
+  $('clickNext').onclick=()=>goTo(cur+1);
+  $('progressWrap').onclick=e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    goTo(Math.round((e.clientX-r.left)/r.width*(total-1))+1);
+  };
 
-  // Keyboard
-  document.addEventListener('keydown', async (e) => {
-    if (fsOverlay.classList.contains('active')) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        if (fsPage < totalPages) { fsPage++; await renderFsPage(); }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        if (fsPage > 1) { fsPage--; await renderFsPage(); }
-      } else if (e.key === 'Escape') {
-        closeFullscreen();
-      }
+  /* KEYBOARD */
+  document.addEventListener('keydown',async e=>{
+    if(fsOpen){
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') $('fsNext').click();
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp') $('fsPrev').click();
+      if(e.key==='Escape') $('fsClose').click();
       return;
     }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToPage(currentPage + 1);
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goToPage(currentPage - 1);
-    if (e.key === 'Home') goToPage(1);
-    if (e.key === 'End')  goToPage(totalPages);
+    const map={ArrowRight:()=>goTo(cur+1),ArrowDown:()=>goTo(cur+1),ArrowLeft:()=>goTo(cur-1),ArrowUp:()=>goTo(cur-1),Home:()=>goTo(1),End:()=>goTo(total),f:toggleFS,F:toggleFS,'0':fitNow,'+':()=>zoomBy(.15),'=':()=>zoomBy(.15),'-':()=>zoomBy(-.15)};
+    if(map[e.key]){ e.preventDefault(); map[e.key](); }
   });
 
-  // Resize: recalculate optimal scale and re-render
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(async () => {
-      scale = calcInitialScale();
-      zoomLabel.textContent = Math.round(scale * 100) + '%';
-      if (pdfDoc) {
-        await renderAllPages();
-        setupScrollObserver();
-      }
-    }, 300);
-  });
+  /* TOUCH SWIPE */
+  let tx=0;
+  $('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  $('stage').addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) dx<0?goTo(cur+1):goTo(cur-1); },{passive:true});
 
-  // Touch swipe support
-  let touchStartX = 0, touchStartY = 0;
-  viewer.addEventListener('touchstart', (e) => {
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
+  /* WHEEL ZOOM */
+  $('stage').addEventListener('wheel',e=>{ e.preventDefault(); zoomBy(e.deltaY<0?.1:-.1); },{passive:false});
 
-  // ── INIT ──
-  loadPDF();
+  /* RESIZE */
+  let resizeT;
+  window.addEventListener('resize',()=>{ clearTimeout(resizeT); resizeT=setTimeout(()=>{ if(!manualScale) render(cur,false); },200); });
 
+  init();
 })();
 </script>
 </body>
