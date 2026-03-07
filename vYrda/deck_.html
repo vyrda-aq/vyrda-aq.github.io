@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>vYrda — Investor Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --green: #16a34a; --gl: #4ade80; --bg: #141414; --bar: rgba(11,11,11,.96); }
+  html, body { width:100%; height:100%; background:var(--bg); font-family:'Outfit',sans-serif; color:#fff; overflow:hidden; user-select:none; -webkit-user-select:none; }
+
+  /* ── TOP BAR ── */
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:100; height:52px; background:var(--bar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.06); display:flex; align-items:center; padding:0 14px; gap:8px; }
+  .tb-brand { font-family:'DM Serif Display',serif; font-size:1.05rem; color:#fff; letter-spacing:-.02em; text-decoration:none; flex-shrink:0; }
+  .tb-brand span { color:var(--gl); }
+  .tb-div { width:1px; height:18px; background:rgba(255,255,255,.1); flex-shrink:0; }
+  .tb-badge { font-family:'DM Mono',monospace; font-size:.62rem; color:rgba(255,255,255,.28); letter-spacing:.07em; text-transform:uppercase; flex-shrink:0; }
+  .tb-space { flex:1; }
+
+  .tb-group { display:flex; align-items:center; gap:2px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:3px; flex-shrink:0; }
+  .tb-btn { width:34px; height:34px; border-radius:8px; background:transparent; border:none; cursor:pointer; color:rgba(255,255,255,.5); display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s; flex-shrink:0; }
+  .tb-btn:hover:not(:disabled) { background:rgba(255,255,255,.1); color:#fff; }
+  .tb-btn:disabled { opacity:.2; cursor:default; }
+  .tb-btn svg { width:15px; height:15px; pointer-events:none; }
+  .tb-page { font-family:'DM Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.4); padding:0 6px; min-width:48px; text-align:center; }
+
+  .btn-action { display:flex; align-items:center; gap:6px; padding:7px 13px; border-radius:9px; border:none; cursor:pointer; font-family:'Outfit',sans-serif; font-size:.8rem; font-weight:500; transition:background .15s,transform .1s; flex-shrink:0; white-space:nowrap; }
+  .btn-action svg { width:14px; height:14px; pointer-events:none; }
+  .btn-fs { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1)!important; color:rgba(255,255,255,.7); }
+  .btn-fs:hover { background:rgba(255,255,255,.14)!important; color:#fff; }
+  .btn-pdf { background:rgba(22,163,74,.15); border:1px solid rgba(22,163,74,.3)!important; color:var(--gl); }
+  .btn-pdf:hover { background:rgba(22,163,74,.25)!important; color:#fff; transform:translateY(-1px); }
+  
+  /* ── STAGE ── */
+  .stage { position:fixed; top:52px; bottom:56px; left:0; right:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--bg); }
+
+  .slide-img { display:block; max-width:calc(100% - 32px); max-height:calc(100% - 32px); border-radius:6px; box-shadow:0 12px 60px rgba(0,0,0,.65); object-fit:contain; transition:opacity .15s, transform .15s; }
+  .slide-img.fading { opacity:0; transform:scale(.99); }
+
+  /* Side click zones */
+  .zone { position:absolute; top:0; bottom:0; width:16%; z-index:10; cursor:pointer; display:flex; align-items:center; }
+  .zone.l { left:0; justify-content:flex-start; padding-left:12px; }
+  .zone.r { right:0; justify-content:flex-end; padding-right:12px; }
+  .zone-arr { width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.45); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); font-size:1.25rem; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .stage:hover .zone-arr { opacity:1; }
+
+  /* Fit button */
+  .btn-fit { position:absolute; bottom:12px; right:12px; z-index:20; width:36px; height:36px; border-radius:9px; background:rgba(0,0,0,.5); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.5); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s; }
+  .btn-fit:hover { background:rgba(255,255,255,.1); color:#fff; }
+  .btn-fit svg { width:15px; height:15px; }
+
+  /* ── LOADING SCREEN ── */
+  .loading-screen { position:fixed; inset:52px 0 56px 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:var(--bg); z-index:50; }
+  .loading-screen.hidden { display:none; }
+  .spinner { width:30px; height:30px; border:2px solid rgba(255,255,255,.07); border-top-color:var(--gl); border-radius:50%; animation:spin .7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .load-txt { font-family:'DM Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.28); }
+
+  /* ── BOTTOM BAR ── */
+  .bottombar { position:fixed; bottom:0; left:0; right:0; height:56px; background:var(--bar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,.06); display:flex; align-items:center; padding:0 20px; gap:14px; }
+  .bb-info { font-family:'DM Mono',monospace; font-size:.62rem; color:rgba(255,255,255,.2); white-space:nowrap; flex-shrink:0; }
+  .progress-track { flex:1; height:4px; background:rgba(255,255,255,.07); border-radius:2px; cursor:pointer; }
+  .progress-fill { height:100%; background:var(--gl); border-radius:2px; transition:width .25s ease; pointer-events:none; }
+
+  /* ── FULLSCREEN FALLBACK ── */
+  .fs-modal { display:none; position:fixed; inset:0; z-index:500; background:#000; flex-direction:column; align-items:center; justify-content:center; }
+  .fs-modal.on { display:flex; }
+  .fs-modal img { max-width:100vw; max-height:100vh; object-fit:contain; display:block; }
+  .fs-bar { position:absolute; top:0; left:0; right:0; height:48px; background:rgba(0,0,0,.75); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:space-between; padding:0 14px; gap:10px; }
+  .fs-nav { display:flex; align-items:center; gap:4px; }
+  .fs-btn { width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.7); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; transition:background .15s; }
+  .fs-btn:hover { background:rgba(255,255,255,.18); color:#fff; }
+  .fs-counter { font-family:'DM Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.35); min-width:50px; text-align:center; }
+  .fs-close-btn { padding:6px 14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); border-radius:8px; color:rgba(255,255,255,.7); cursor:pointer; font-family:'Outfit',sans-serif; font-size:.8rem; transition:background .15s; }
+  .fs-close-btn:hover { background:rgba(255,255,255,.18); color:#fff; }
+
+  /* PDF progress overlay */
+  .pdf-progress { display:none; position:fixed; inset:0; z-index:600; background:rgba(0,0,0,.8); backdrop-filter:blur(12px); flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+  .pdf-progress.on { display:flex; }
+  .pdf-prog-bar-wrap { width:280px; height:6px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; }
+  .pdf-prog-bar { height:100%; background:var(--gl); border-radius:3px; transition:width .2s; }
+  .pdf-prog-txt { font-family:'DM Mono',monospace; font-size:.75rem; color:rgba(255,255,255,.5); }
+  .pdf-prog-title { font-family:'DM Serif Display',serif; font-size:1.1rem; color:#fff; }
+
+  /* Native fullscreen CSS */
+  :fullscreen .topbar, :fullscreen .bottombar { display:none!important; }
+  :fullscreen .stage { top:0!important; bottom:0!important; }
+  :-webkit-full-screen .topbar, :-webkit-full-screen .bottombar { display:none!important; }
+  :-webkit-full-screen .stage { top:0!important; bottom:0!important; }
+
+  @media (max-width:600px) {
+    .tb-badge, .tb-div { display:none; }
+    .btn-action span { display:none; }
+    .btn-action { padding:7px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <a href="index.html" class="tb-brand">v<span>Y</span>rda</a>
+  <div class="tb-div"></div>
+  <div class="tb-badge">Investor Deck · Pre-Seed $298K</div>
+  <div class="tb-space"></div>
+
+  <div class="tb-group">
+    <button class="tb-btn" id="btnFirst" title="First slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+    </button>
+    <button class="tb-btn" id="btnPrev" title="Prev ←">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="tb-page"><span id="curPage">1</span>&thinsp;/&thinsp;<span id="totPages">13</span></div>
+    <button class="tb-btn" id="btnNext" title="Next →">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="tb-btn" id="btnLast" title="Last slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+    </button>
+  </div>
+
+  <button class="btn-action btn-fs" id="btnFS" title="Fullscreen (F)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    <span>Fullscreen</span>
+  </button>
+
+  <a href="pitch.pdf" download="vYrda_Pitch_Deck.pdf" class="btn-action btn-pdf" title="Download PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Download PDF</span>
+  </a>
+</header>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="spinner"></div>
+  <div class="load-txt" id="loadTxt">Loading slides…</div>
+</div>
+
+<!-- STAGE -->
+<div class="stage" id="stage">
+  <div class="zone l" id="zoneL"><div class="zone-arr">‹</div></div>
+  <img class="slide-img" id="slideImg" src="" alt="Slide">
+  <div class="zone r" id="zoneR"><div class="zone-arr">›</div></div>
+  <button class="btn-fit" id="btnFit" title="Fit to screen (0)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+  </button>
+</div>
+
+<!-- BOTTOM BAR -->
+<footer class="bottombar">
+  <div class="bb-info">vYrda · Confidential</div>
+  <div class="progress-track" id="progressTrack">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="bb-info">Pre-Seed 2025</div>
+</footer>
+
+<!-- FULLSCREEN MODAL (fallback) -->
+<div class="fs-modal" id="fsModal">
+  <div class="fs-bar">
+    <div class="fs-nav">
+      <button class="fs-btn" id="fsPrev">‹</button>
+      <div class="fs-counter" id="fsCounter">1 / 13</div>
+      <button class="fs-btn" id="fsNext">›</button>
+    </div>
+    <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(255,255,255,.3);">vYrda · Investor Deck</div>
+    <button class="fs-close-btn" id="fsClose">✕ Exit</button>
+  </div>
+  <img id="fsImg" src="" alt="Slide fullscreen">
+</div>
+
+  <div class="pdf-prog-bar-wrap"><div class="pdf-prog-bar" id="pdfBar" style="width:0%"></div></div>
+  <div class="pdf-prog-txt" id="pdfTxt">Preparing slides…</div>
+</div>
+
+<!-- jsPDF CDN -->
+<script>
+(function(){
+  'use strict';
+
+  const TOTAL = 13;
+  const SLIDES = Array.from({length: TOTAL}, (_,i) => `images/slide${i+1}.png`);
+
+  let cur = 1;
+  let images = new Array(TOTAL).fill(null); // preloaded Image objects
+  let fsOpen = false;
+  let fsPage = 1;
+
+  const slideImg    = document.getElementById('slideImg');
+  const loadScreen  = document.getElementById('loadingScreen');
+  const loadTxt     = document.getElementById('loadTxt');
+  const curPageEl   = document.getElementById('curPage');
+  const progressFill= document.getElementById('progressFill');
+  const fsModal     = document.getElementById('fsModal');
+  const fsImg       = document.getElementById('fsImg');
+  const fsCounter   = document.getElementById('fsCounter');
+
+  /* ── PRELOAD ALL ── */
+  function preloadAll(){
+    let loaded = 0;
+    SLIDES.forEach((src, i) => {
+      const img = new Image();
+      img.onload = () => {
+        images[i] = img;
+        loaded++;
+        loadTxt.textContent = `Loading slides… ${loaded} / ${TOTAL}`;
+        if(loaded === TOTAL){
+          loadScreen.classList.add('hidden');
+          showSlide(1);
+        }
+      };
+      img.onerror = () => {
+        loaded++;
+        if(loaded === TOTAL){ loadScreen.classList.add('hidden'); showSlide(1); }
+      };
+      img.src = src;
+    });
+  }
+
+  /* ── SHOW SLIDE ── */
+  function showSlide(n, animate=true){
+    n = Math.max(1, Math.min(TOTAL, n));
+    cur = n;
+    if(animate){ slideImg.classList.add('fading'); }
+    setTimeout(() => {
+      slideImg.src = SLIDES[n-1];
+      slideImg.classList.remove('fading');
+    }, animate ? 80 : 0);
+    curPageEl.textContent = n;
+    const pct = TOTAL > 1 ? ((n-1)/(TOTAL-1))*100 : 100;
+    progressFill.style.width = pct + '%';
+    document.getElementById('btnFirst').disabled = n <= 1;
+    document.getElementById('btnPrev').disabled  = n <= 1;
+    document.getElementById('btnNext').disabled  = n >= TOTAL;
+    document.getElementById('btnLast').disabled  = n >= TOTAL;
+  }
+
+  function goTo(n){ showSlide(n); }
+
+  /* ── FULLSCREEN ── */
+  function hasNativeFS(){
+    return !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  }
+  function openFS(){
+    if(hasNativeFS()){
+      const el = document.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      ['fullscreenchange','webkitfullscreenchange'].forEach(ev => {
+        document.addEventListener(ev, () => { /* re-fit happens via CSS */ }, {once:true});
+      });
+    } else {
+      openFSModal(cur);
+    }
+  }
+  function openFSModal(n){
+    fsPage = n;
+    fsImg.src = SLIDES[n-1];
+    fsCounter.textContent = `${n} / ${TOTAL}`;
+    fsModal.classList.add('on');
+    fsOpen = true;
+  }
+  function closeFSModal(){
+    fsModal.classList.remove('on');
+    fsOpen = false;
+  }
+
+    document.getElementById('zoneL').onclick    = () => goTo(cur-1);
+  document.getElementById('zoneR').onclick    = () => goTo(cur+1);
+
+  document.getElementById('fsPrev').onclick = () => { if(fsPage>1){ fsPage--; fsImg.src=SLIDES[fsPage-1]; fsCounter.textContent=`${fsPage} / ${TOTAL}`; } };
+  document.getElementById('fsNext').onclick = () => { if(fsPage<TOTAL){ fsPage++; fsImg.src=SLIDES[fsPage-1]; fsCounter.textContent=`${fsPage} / ${TOTAL}`; } };
+  document.getElementById('fsClose').onclick = closeFSModal;
+
+  document.getElementById('progressTrack').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    goTo(Math.round((e.clientX-r.left)/r.width*(TOTAL-1))+1);
+  };
+
+  /* KEYBOARD */
+  document.addEventListener('keydown', e => {
+    if(fsOpen){
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') document.getElementById('fsNext').click();
+      if(e.key==='ArrowLeft' ||e.key==='ArrowUp')   document.getElementById('fsPrev').click();
+      if(e.key==='Escape') closeFSModal();
+      return;
+    }
+    const map = {
+      ArrowRight:()=>goTo(cur+1), ArrowDown:()=>goTo(cur+1),
+      ArrowLeft: ()=>goTo(cur-1), ArrowUp:  ()=>goTo(cur-1),
+      Home: ()=>goTo(1), End: ()=>goTo(TOTAL),
+      f: openFS, F: openFS,
+    };
+    if(map[e.key]){ e.preventDefault(); map[e.key](); }
+  });
+
+  /* TOUCH SWIPE */
+  let tx = 0;
+  document.getElementById('stage').addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; },{passive:true});
+  document.getElementById('stage').addEventListener('touchend',   e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) dx<0?goTo(cur+1):goTo(cur-1); },{passive:true});
+
+  /* INIT */
+  preloadAll();
+})();
+</script>
+</body>
+</html>
