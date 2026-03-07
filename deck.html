@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vYrda — Investor Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #16a34a;
+  --gl: #4ade80;
+  --bg: #141414;
+  --bar: rgba(10,10,10,.97);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ═══ TOP BAR ═══ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: 52px;
+  background: var(--bar);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  display: flex; align-items: center;
+  padding: 0 14px; gap: 8px;
+}
+.tb-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem; color: #fff;
+  text-decoration: none; flex-shrink: 0;
+}
+.tb-logo span { color: var(--gl); }
+.tb-sep { width: 1px; height: 18px; background: rgba(255,255,255,.1); flex-shrink: 0; }
+.tb-label {
+  font-family: 'DM Mono', monospace;
+  font-size: .62rem; color: rgba(255,255,255,.28);
+  letter-spacing: .07em; text-transform: uppercase; flex-shrink: 0;
+}
+.spacer { flex: 1; }
+
+.nav-group {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px; padding: 3px; flex-shrink: 0;
+}
+.nav-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: transparent; border: none; cursor: pointer;
+  color: rgba(255,255,255,.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover:not(:disabled) { background: rgba(255,255,255,.1); color: #fff; }
+.nav-btn:disabled { opacity: .22; cursor: default; }
+.nav-btn svg { width: 15px; height: 15px; pointer-events: none; }
+.nav-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: .7rem; color: rgba(255,255,255,.4);
+  min-width: 48px; text-align: center; padding: 0 4px;
+}
+
+.btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer; font-family: 'Outfit', sans-serif;
+  font-size: .8rem; font-weight: 500;
+  text-decoration: none; white-space: nowrap;
+  transition: background .15s, color .15s, transform .1s;
+  flex-shrink: 0;
+}
+.btn svg { width: 14px; height: 14px; pointer-events: none; }
+.btn-fs {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.7);
+}
+.btn-fs:hover { background: rgba(255,255,255,.14); color: #fff; }
+.btn-dl {
+  background: rgba(22,163,74,.15);
+  border-color: rgba(22,163,74,.35);
+  color: var(--gl);
+}
+.btn-dl:hover { background: rgba(22,163,74,.28); color: #fff; transform: translateY(-1px); }
+
+/* ═══ STAGE ═══ */
+.stage {
+  position: fixed;
+  top: 52px; bottom: 56px; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+  overflow: hidden;
+}
+.slide {
+  display: block;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 16px 64px rgba(0,0,0,.7);
+  transition: opacity .12s ease;
+  user-select: none; -webkit-user-drag: none;
+}
+.slide.fade { opacity: 0; }
+
+/* Click zones */
+.zone {
+  position: absolute; top: 0; bottom: 0; width: 15%;
+  cursor: pointer; z-index: 5;
+  display: flex; align-items: center;
+}
+.zone-l { left: 0; justify-content: flex-start; padding-left: 10px; }
+.zone-r { right: 0; justify-content: flex-end; padding-right: 10px; }
+.zone-arrow {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(0,0,0,.5);
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.6); font-size: 1.3rem;
+  opacity: 0; transition: opacity .2s;
+  pointer-events: none;
+}
+.stage:hover .zone-arrow { opacity: 1; }
+
+/* ═══ LOADING ═══ */
+.loader {
+  position: fixed; top: 52px; bottom: 56px; left: 0; right: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: var(--bg); z-index: 20;
+}
+.loader.gone { display: none; }
+.spin {
+  width: 30px; height: 30px;
+  border: 2px solid rgba(255,255,255,.07);
+  border-top-color: var(--gl);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-txt { font-family: 'DM Mono', monospace; font-size: .7rem; color: rgba(255,255,255,.28); }
+
+/* ═══ BOTTOM BAR ═══ */
+.bottombar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--bar);
+  border-top: 1px solid rgba(255,255,255,.07);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 14px;
+}
+.bb-txt { font-family: 'DM Mono', monospace; font-size: .62rem; color: rgba(255,255,255,.2); flex-shrink: 0; }
+.progress {
+  flex: 1; height: 4px;
+  background: rgba(255,255,255,.07);
+  border-radius: 2px; cursor: pointer;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: var(--gl);
+  border-radius: 2px;
+  transition: width .25s ease;
+  pointer-events: none;
+}
+
+/* ═══ FULLSCREEN OVERLAY ═══ */
+.fs-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000;
+  flex-direction: column;
+}
+.fs-overlay.open { display: flex; }
+
+.fs-img-wrap {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.fs-img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none; -webkit-user-drag: none;
+}
+
+.fs-bar {
+  height: 52px; flex-shrink: 0;
+  background: rgba(0,0,0,.9);
+  border-top: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: center;
+  padding: 0 16px; gap: 10px;
+}
+.fs-nav { display: flex; align-items: center; gap: 4px; }
+.fs-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.6); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: background .15s;
+}
+.fs-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
+.fs-counter { font-family: 'DM Mono', monospace; font-size: .7rem; color: rgba(255,255,255,.35); min-width: 52px; text-align: center; }
+.fs-close {
+  margin-left: auto;
+  padding: 7px 14px; border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.7); cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: .8rem;
+  transition: background .15s;
+}
+.fs-close:hover { background: rgba(255,255,255,.18); color: #fff; }
+
+/* Progress in fullscreen */
+.fs-progress {
+  height: 3px; flex: 1;
+  background: rgba(255,255,255,.07); border-radius: 2px; cursor: pointer;
+}
+.fs-progress-fill {
+  height: 100%; width: 0%;
+  background: var(--gl); border-radius: 2px;
+  transition: width .25s ease; pointer-events: none;
+}
+
+@media (max-width: 580px) {
+  .tb-label, .tb-sep { display: none; }
+  .btn span { display: none; }
+  .btn { padding: 7px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <a href="https://vyrda-aq.github.io/vYrda/" class="tb-logo">v<span>Y</span>rda</a>
+  <div class="tb-sep"></div>
+  <div class="tb-label">Investor Deck · Pre-Seed $298K</div>
+  <div class="spacer"></div>
+
+  <div class="nav-group">
+    <button class="nav-btn" id="btnFirst" title="First">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+    </button>
+    <button class="nav-btn" id="btnPrev" title="Prev ←">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="nav-counter"><span id="cur">1</span> / <span id="tot">13</span></div>
+    <button class="nav-btn" id="btnNext" title="Next →">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="nav-btn" id="btnLast" title="Last">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+    </button>
+  </div>
+
+  <button class="btn btn-fs" id="btnFS">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+      <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+    <span>Fullscreen</span>
+  </button>
+
+  <a class="btn btn-dl" href="vYrda/pitch.pdf" download="vYrda_Pitch_Deck.pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    <span>Download PDF</span>
+  </a>
+</header>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="spin"></div>
+  <div class="loader-txt" id="loaderTxt">Loading…</div>
+</div>
+
+<!-- STAGE -->
+<div class="stage" id="stage">
+  <div class="zone zone-l" id="zoneL"><div class="zone-arrow">‹</div></div>
+  <img class="slide" id="slide" src="" alt="">
+  <div class="zone zone-r" id="zoneR"><div class="zone-arrow">›</div></div>
+</div>
+
+<!-- BOTTOM BAR -->
+<footer class="bottombar">
+  <div class="bb-txt">vYrda · Confidential</div>
+  <div class="progress" id="progress"><div class="progress-fill" id="progFill"></div></div>
+  <div class="bb-txt">Pre-Seed 2025</div>
+</footer>
+
+<!-- FULLSCREEN OVERLAY -->
+<div class="fs-overlay" id="fsOverlay">
+  <div class="fs-img-wrap" id="fsImgWrap">
+    <img class="fs-img" id="fsImg" src="" alt="">
+  </div>
+  <div class="fs-bar">
+    <div class="fs-nav">
+      <button class="fs-btn" id="fsPrev">‹</button>
+      <div class="fs-counter" id="fsCtr">1 / 13</div>
+      <button class="fs-btn" id="fsNext">›</button>
+    </div>
+    <div class="fs-progress" id="fsProgress"><div class="fs-progress-fill" id="fsProgFill"></div></div>
+    <button class="fs-close" id="fsCloseBtn">✕ &nbsp;Exit Fullscreen</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var TOTAL = 13;
+  var BASE  = 'vYrda/images/';          // path from repo root
+  var cur   = 1;
+  var fsPage = 1;
+  var loaded = 0;
+  var imgs   = [];                       // preloaded Image objects
+
+  var slide     = document.getElementById('slide');
+  var loader    = document.getElementById('loader');
+  var loaderTxt = document.getElementById('loaderTxt');
+  var curEl     = document.getElementById('cur');
+  var progFill  = document.getElementById('progFill');
+  var fsOverlay = document.getElementById('fsOverlay');
+  var fsImg     = document.getElementById('fsImg');
+  var fsCtr     = document.getElementById('fsCtr');
+  var fsProgFill= document.getElementById('fsProgFill');
+
+  /* ── PRELOAD ── */
+  for (var i = 1; i <= TOTAL; i++) {
+    (function (n) {
+      var img = new Image();
+      img.onload = img.onerror = function () {
+        imgs[n - 1] = img;
+        loaded++;
+        loaderTxt.textContent = 'Loading… ' + loaded + ' / ' + TOTAL;
+        if (loaded === TOTAL) {
+          loader.classList.add('gone');
+          show(1, false);
+        }
+      };
+      img.src = BASE + 'slide' + n + '.png';
+    })(i);
+  }
+
+  /* ── SHOW SLIDE ── */
+  function show(n, anim) {
+    n = Math.max(1, Math.min(TOTAL, n));
+    cur = n;
+    if (anim !== false) {
+      slide.classList.add('fade');
+      setTimeout(function () {
+        slide.src = BASE + 'slide' + n + '.png';
+        slide.classList.remove('fade');
+      }, 80);
+    } else {
+      slide.src = BASE + 'slide' + n + '.png';
+    }
+    curEl.textContent = n;
+    var pct = TOTAL > 1 ? ((n - 1) / (TOTAL - 1)) * 100 : 100;
+    progFill.style.width = pct + '%';
+    document.getElementById('btnFirst').disabled = n <= 1;
+    document.getElementById('btnPrev').disabled  = n <= 1;
+    document.getElementById('btnNext').disabled  = n >= TOTAL;
+    document.getElementById('btnLast').disabled  = n >= TOTAL;
+  }
+
+  /* ── FULLSCREEN OVERLAY ── */
+  function openFS(n) {
+    fsPage = n;
+    fsImg.src = BASE + 'slide' + n + '.png';
+    updateFSBar();
+    fsOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeFS() {
+    fsOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function fsGo(n) {
+    n = Math.max(1, Math.min(TOTAL, n));
+    fsPage = n;
+    fsImg.src = BASE + 'slide' + n + '.png';
+    updateFSBar();
+  }
+
+  function updateFSBar() {
+    fsCtr.textContent = fsPage + ' / ' + TOTAL;
+    var pct = TOTAL > 1 ? ((fsPage - 1) / (TOTAL - 1)) * 100 : 100;
+    fsProgFill.style.width = pct + '%';
+    document.getElementById('fsPrev').disabled = fsPage <= 1;
+    document.getElementById('fsNext').disabled = fsPage >= TOTAL;
+  }
+
+  /* ── EVENTS ── */
+  document.getElementById('btnFirst').onclick = function () { show(1); };
+  document.getElementById('btnPrev').onclick  = function () { show(cur - 1); };
+  document.getElementById('btnNext').onclick  = function () { show(cur + 1); };
+  document.getElementById('btnLast').onclick  = function () { show(TOTAL); };
+
+  document.getElementById('btnFS').onclick    = function () { openFS(cur); };
+  document.getElementById('zoneL').onclick    = function () { show(cur - 1); };
+  document.getElementById('zoneR').onclick    = function () { show(cur + 1); };
+
+  document.getElementById('fsPrev').onclick     = function () { fsGo(fsPage - 1); };
+  document.getElementById('fsNext').onclick     = function () { fsGo(fsPage + 1); };
+  document.getElementById('fsCloseBtn').onclick = closeFS;
+
+  // Click image wrap = next slide
+  document.getElementById('fsImgWrap').onclick = function (e) {
+    if (e.target === document.getElementById('fsImg')) {
+      if (fsPage < TOTAL) fsGo(fsPage + 1);
+    }
+  };
+
+  document.getElementById('progress').onclick = function (e) {
+    var r = this.getBoundingClientRect();
+    show(Math.round((e.clientX - r.left) / r.width * (TOTAL - 1)) + 1);
+  };
+
+  document.getElementById('fsProgress').onclick = function (e) {
+    var r = this.getBoundingClientRect();
+    fsGo(Math.round((e.clientX - r.left) / r.width * (TOTAL - 1)) + 1);
+  };
+
+  /* KEYBOARD */
+  document.addEventListener('keydown', function (e) {
+    var inFS = fsOverlay.classList.contains('open');
+    if (inFS) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); fsGo(fsPage + 1); }
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); fsGo(fsPage - 1); }
+      if (e.key === 'Escape') closeFS();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(cur + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); show(cur - 1); }
+    if (e.key === 'Home')  { e.preventDefault(); show(1); }
+    if (e.key === 'End')   { e.preventDefault(); show(TOTAL); }
+    if (e.key === 'f' || e.key === 'F') openFS(cur);
+  });
+
+  /* TOUCH SWIPE */
+  var tx = 0;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend',   function (e) {
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) dx < 0 ? show(cur + 1) : show(cur - 1);
+  }, { passive: true });
+
+  var fsTx = 0;
+  fsOverlay.addEventListener('touchstart', function (e) { fsTx = e.touches[0].clientX; }, { passive: true });
+  fsOverlay.addEventListener('touchend',   function (e) {
+    var dx = e.changedTouches[0].clientX - fsTx;
+    if (Math.abs(dx) > 50) dx < 0 ? fsGo(fsPage + 1) : fsGo(fsPage - 1);
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
