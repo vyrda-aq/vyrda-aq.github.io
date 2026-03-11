@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vYrda — Investor One-Pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #16A34A; --green-light: rgba(22,163,74,0.12); --orange: #F97316;
+    --bg: #0a0a0a; --bg2: #111111; --bg3: #181818;
+    --border: rgba(255,255,255,0.08); --text: #e8e8e8; --muted: #888; --dim: #555;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne','Trebuchet MS',sans-serif; font-size: 15px; line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 56px 40px 80px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+  .logo { font-size: 42px; font-weight: 800; letter-spacing: -2px; color: #fff; line-height: 1; }
+  .logo span { color: var(--green); }
+  .tagline { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 6px; font-family: 'DM Mono','Courier New',monospace; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .badge { font-size: 11px; padding: 3px 10px; border-radius: 2px; border: 1px solid; font-family: 'DM Mono','Courier New',monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-green { border-color: var(--green); color: var(--green); background: var(--green-light); }
+  .badge-dim { border-color: var(--border); color: var(--dim); }
+  .raise-block { text-align: right; }
+  .raise-amount { font-size: 48px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: -2px; }
+  .raise-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .raise-terms { font-size: 12px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; margin-top: 4px; line-height: 1.7; }
+  .hero { border-left: 3px solid var(--green); padding: 24px 28px; background: var(--bg2); border-radius: 4px; margin-bottom: 56px; }
+  .hero h1 { font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -0.5px; color: #fff; margin-bottom: 12px; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 680px; }
+  section { margin-bottom: 52px; }
+  .section-label { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.16em; color: var(--green); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .metrics { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+  .metric { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 16px; }
+  .metric-val { font-size: 28px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
+  .metric-val.white { color: #fff; }
+  .metric-lbl { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 24px; }
+  .card-title { font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; font-family: 'DM Mono','Courier New',monospace; }
+  .pollutants { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pollutant { display: flex; gap: 10px; }
+  .p-tag { font-family: 'DM Mono','Courier New',monospace; font-size: 12px; font-weight: 500; color: var(--orange); min-width: 42px; padding-top: 1px; }
+  .p-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .sol-points { display: flex; flex-direction: column; gap: 16px; }
+  .sol-point { display: flex; gap: 14px; align-items: flex-start; }
+  .sol-icon { font-size: 20px; min-width: 24px; }
+  .sol-label { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .sol-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .integrations { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
+  .int-pill { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; padding: 3px 8px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+  .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .product-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
+  .prod-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .prod-price { font-size: 18px; font-weight: 800; color: var(--green); margin-bottom: 8px; font-family: 'DM Mono','Courier New',monospace; letter-spacing: -0.5px; }
+  .prod-specs { font-size: 12px; color: var(--dim); line-height: 1.6; }
+  .kit-note { margin-top: 12px; padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); }
+  .g { color: var(--green); }
+  .sub-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
+  .sub-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
+  .sub-card.best { border-color: var(--green); background: rgba(22,163,74,0.04); }
+  .sub-tier { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-family: 'DM Mono','Courier New',monospace; }
+  .sub-price { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -0.5px; }
+  .sub-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .sub-feat { font-size: 12px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
+  .sub-usp { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
+  .sub-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .sub-stat { padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; }
+  .sub-stat-val { font-size: 22px; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+  .sub-stat-val.white { color: #fff; }
+  .sub-stat-lbl { font-size: 10px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { font-family: 'DM Mono','Courier New',monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 12px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.03); }
+  tr.vyrda td { color: #fff; background: rgba(22,163,74,0.04); font-weight: 600; }
+  tr.vyrda td:first-child { color: var(--green); }
+  .chk { color: var(--green); } .crs { color: var(--dim); } .par { color: var(--orange); }
+  .market-bars { display: flex; flex-direction: column; gap: 16px; }
+  .mbar { display: flex; flex-direction: column; gap: 6px; }
+  .mbar-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .mbar-name { font-size: 12px; font-family: 'DM Mono','Courier New',monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .mbar-val { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .mbar-track { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .mbar-fill { height: 100%; border-radius: 3px; background: var(--green); opacity: 0.7; }
+  .traction-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .traction-item { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+  .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 5px; }
+  .roadmap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .rphase { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
+  .rphase.active { border-color: var(--green); }
+  .rphase-num { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .rphase-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .rphase ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .rphase li { font-size: 13px; color: var(--muted); padding-left: 12px; position: relative; line-height: 1.5; }
+  .rphase li::before { content: '›'; position: absolute; left: 0; color: var(--green); }
+  .rphase-budget { font-size: 13px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); font-weight: 500; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .team-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
+  .team-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .team-role { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .team-bio { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .funds-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .fund-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 18px 16px; }
+  .fund-pct { font-size: 32px; font-weight: 800; color: var(--green); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+  .fund-label { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .fund-amount { font-size: 12px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; }
+  .safe-box { margin-top: 14px; padding: 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .safe-box strong { color: #fff; }
+  footer { border-top: 1px solid var(--border); padding-top: 28px; margin-top: 56px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-link-label { font-size: 9px; font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 2px; }
+  .footer-link-url { font-size: 12px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); }
+  .footer-right { text-align: right; }
+  .footer-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .footer-email { font-size: 12px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); margin-top: 2px; }
+  .footer-date { font-size: 11px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; margin-top: 4px; }
+  .note { font-size: 13px; color: var(--dim); padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">v<span>Y</span>rda</div>
+    <div class="tagline">Air Quality You Can Measure · Control · Act On</div>
+    <div class="badges">
+      <span class="badge badge-green">Pre-Seed</span>
+      <span class="badge badge-dim">Hardware + SaaS</span>
+      <span class="badge badge-dim">IoT · Smart Home</span>
+      <span class="badge badge-dim">Consumer Health</span>
+    </div>
+  </div>
+  <div class="raise-block">
+    <div class="raise-label">Raising</div>
+    <div class="raise-amount">$298K</div>
+    <div class="raise-terms">SAFE · $2.5M cap · 20% discount<br>ESOP 12% · 4 months to design freeze</div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>The first ecosystem giving every household<br><em>complete visibility and control</em> over the air they breathe.</h1>
+  <p>People spend 90% of their lives indoors — yet remain blind to invisible threats that damage health, reduce cognitive performance, and lower quality of life. vYrda closes this blind spot: 8 sensors, WHO-based zone indication, automatic ventilation control, and a subscription that ensures the device never becomes obsolete.</p>
+</div>
+
+<section>
+  <div class="section-label">Key Metrics</div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-val">60–70%</div><div class="metric-lbl">Gross Margin Hardware</div></div>
+    <div class="metric"><div class="metric-val">$1,530</div><div class="metric-lbl">LTV per Household</div></div>
+    <div class="metric"><div class="metric-val">57%</div><div class="metric-lbl">Recurring Revenue Share</div></div>
+    <div class="metric"><div class="metric-val white">$20B</div><div class="metric-lbl">TAM · Smart Home AQ</div></div>
+    <div class="metric"><div class="metric-val white">TRL 7</div><div class="metric-lbl">Working POC · HA Integration</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Problem & Solution</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Problem · Digital Blindness</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">90% of life spent indoors. No visibility. No control. Safety left to chance — while invisible pollutants silently damage health and performance.</p>
+      <div class="pollutants">
+        <div class="pollutant"><div class="p-tag">CO₂</div><div class="p-text">Up to 50% drop in cognitive performance, chronic fatigue, poor sleep</div></div>
+        <div class="pollutant"><div class="p-tag">PM2.5</div><div class="p-text">Penetrate lungs and bloodstream — allergies, asthma, cardiovascular risk</div></div>
+        <div class="pollutant"><div class="p-tag">VOC</div><div class="p-text">Invisible toxins from furniture and cleaning products — long-term poisoning</div></div>
+        <div class="pollutant"><div class="p-tag">NOx</div><div class="p-text">Combustion byproducts from stoves and traffic — suppress immune system</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Solution · Full-Loop Ecosystem</div>
+      <div class="sol-points">
+        <div class="sol-point">
+          <div class="sol-icon">👁</div>
+          <div><div class="sol-label">Monitor</div><div class="sol-desc">8 sensors: CO₂, PM2.5, VOC, NOx, temperature, humidity, pressure, lux. WHO/GOST zone indication — green / orange / red / danger. One glance = complete status.</div></div>
+        </div>
+        <div class="sol-point">
+          <div class="sol-icon">⚡</div>
+          <div><div class="sol-label">Act Automatically</div><div class="sol-desc">Auto Drive opens windows, activates ventilation, AC, humidifiers — before you notice the problem. Edge computing on-device for privacy and speed.</div></div>
+        </div>
+        <div class="sol-point">
+          <div class="sol-icon">♻</div>
+          <div><div class="sol-label">Forever Device</div><div class="sol-desc">Device exchange every 5 years — always current sensors, zero e-waste. $3/month add-on. The only model of its kind in the category.</div></div>
+        </div>
+      </div>
+      <div class="integrations">
+        <span class="int-pill">Apple Home</span><span class="int-pill">Google Home</span><span class="int-pill">Alexa</span><span class="int-pill">Home Assistant</span><span class="int-pill">Tuya</span><span class="int-pill">Mi Home</span><span class="int-pill">Yandex</span><span class="int-pill">REST API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Product Line</div>
+  <div class="product-grid">
+    <div class="product-card"><div class="prod-name">AQ Pro</div><div class="prod-price">$140–150</div><div class="prod-specs">8 sensors · 2 IPS displays (1.9" rect + 1.8" round) · LED zone indicators · 10 swappable color panels · Wall or desk</div></div>
+    <div class="product-card"><div class="prod-name">AQ Lite</div><div class="prod-price">$100</div><div class="prod-specs">8 sensors · Compact enclosure · No display · Same accuracy as Pro · Budget per-room option</div></div>
+    <div class="product-card"><div class="prod-name">AQ Street</div><div class="prod-price">$100</div><div class="prod-specs">Outdoor · No CO₂ sensor · Weatherproof · PM2.5 / VOC / NOx / humidity / temp</div></div>
+    <div class="product-card"><div class="prod-name">Auto Drive</div><div class="prod-price">$100–120</div><div class="prod-specs">Wi-Fi window opener · Triggered by sensor readings · Works with all platforms · Linear actuator</div></div>
+  </div>
+  <div class="kit-note"><span class="g"><strong>Avg. household kit (1BR apartment):</strong></span> 1× AQ Pro + 1× AQ Lite + 1× AQ Street + 2× Auto Drive = <strong>~$540 retail</strong> &nbsp;·&nbsp; COGS ~$207 &nbsp;·&nbsp; <span class="g">GM 62%</span></div>
+</section>
+
+<section>
+  <div class="section-label">SaaS Subscription</div>
+  <div class="sub-grid">
+    <div class="sub-card"><div class="sub-tier">Basic</div><div class="sub-price">$5.99 <span>/mo</span></div><div class="sub-feat">12-month data archive · Trend reports · CSV export</div></div>
+    <div class="sub-card best"><div class="sub-tier">Optimal ★ Most Popular</div><div class="sub-price">$8.99 <span>/mo</span></div><div class="sub-feat">External AQ data · Auto scenes · Filter tracking · Priority support</div></div>
+    <div class="sub-card"><div class="sub-tier">Premium</div><div class="sub-price">$11.99 <span>/mo</span></div><div class="sub-feat">Extended warranty · Health reports · Certified PDF export</div></div>
+    <div class="sub-card"><div class="sub-tier">Forever+</div><div class="sub-price">$17.99 <span>/mo</span></div><div class="sub-usp">Device replaced every 5 yrs</div><div class="sub-feat">Zero e-waste · Always current sensors · Only model in category</div></div>
+  </div>
+  <div class="sub-stats">
+    <div class="sub-stat"><div class="sub-stat-val">$1.05M</div><div class="sub-stat-lbl">ARR at 10,000 subscribers</div></div>
+    <div class="sub-stat"><div class="sub-stat-val">42.7%</div><div class="sub-stat-lbl">SaaS margin at 10K subs</div></div>
+    <div class="sub-stat"><div class="sub-stat-val white">62%</div><div class="sub-stat-lbl">SaaS margin at 50K subs</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Competitive Landscape & Market</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Competitive Positioning</div>
+      <table>
+        <thead><tr><th>Product</th><th>Indoor</th><th>Outdoor</th><th>Auto Vent</th><th>SaaS</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Airthings</td><td class="chk">✓</td><td class="crs">✗</td><td class="crs">✗</td><td class="par">~</td><td>$200–300</td></tr>
+          <tr><td>Awair Element</td><td class="chk">✓</td><td class="crs">✗</td><td class="crs">✗</td><td class="chk">✓</td><td>$149</td></tr>
+          <tr><td>IQAir AirVisual</td><td class="chk">✓</td><td class="chk">✓</td><td class="crs">✗</td><td class="chk">✓</td><td>$269</td></tr>
+          <tr><td>Xiaomi / Qingping</td><td class="chk">✓</td><td class="par">~</td><td class="crs">✗</td><td class="crs">✗</td><td>$30–80</td></tr>
+          <tr class="vyrda"><td>vYrda</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td><td>$100–150</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--green);margin-top:14px;font-weight:600;">Only B2C product closing the full loop: measure → understand → fix automatically</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Market Opportunity</div>
+      <div class="market-bars">
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">TAM · Global AQ + Smart Home</span><span class="mbar-val">$100B+</span></div><div class="mbar-track"><div class="mbar-fill" style="width:100%"></div></div></div>
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SAM · Health-Conscious Smart Home</span><span class="mbar-val">$20B</span></div><div class="mbar-track"><div class="mbar-fill" style="width:58%"></div></div></div>
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SOM · Early Adopters, Urban, 3–5yr</span><span class="mbar-val">$2–4B</span></div><div class="mbar-track"><div class="mbar-fill" style="width:22%"></div></div></div>
+      </div>
+      <div class="traction-list">
+        <div class="traction-item"><div class="tdot"></div><span>Working POC — all 8 sensors validated, Home Assistant integration live and public</span></div>
+        <div class="traction-item"><div class="tdot"></div><span>Public documentation — Medium/DEV.to articles, GitHub UX diagrams, open API spec</span></div>
+        <div class="traction-item"><div class="tdot"></div><span>WHO/GOST-based zone system — scientific thresholds, not marketing numbers</span></div>
+        <div class="traction-item"><div class="tdot"></div><span>3D renders + Kickstarter assets ready · Target campaign: $650K</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Roadmap</div>
+  <div class="roadmap">
+    <div class="rphase active">
+      <div class="rphase-num">Now → Month 3 · Pre-Seed</div>
+      <div class="rphase-title">EVT + SaaS MVP</div>
+      <ul>
+        <li>5× working prototypes of each device</li><li>PCB design + firmware for all sensors</li><li>SaaS MVP — dashboard + mobile app</li><li>Kickstarter video, photos, campaign assets</li><li>CE/FCC pre-certification preparation</li>
+      </ul>
+      <div class="rphase-budget">$230–250K · 4 FTE · 3 months</div>
+    </div>
+    <div class="rphase">
+      <div class="rphase-num">Month 4–10 · Kickstarter $650K</div>
+      <div class="rphase-title">DVT + Manufacturing</div>
+      <ul>
+        <li>Injection molds for 4 device housings</li><li>CE / FCC / RoHS certification</li><li>Full iOS + Android + Web platform</li><li>8+ smart home integrations live</li><li>First 2,000 household kits shipped</li>
+      </ul>
+      <div class="rphase-budget">$650K Kickstarter target · 12 FTE · 7 months</div>
+    </div>
+    <div class="rphase">
+      <div class="rphase-num">Month 11+ · Commercial Launch</div>
+      <div class="rphase-title">Scale & Series A</div>
+      <ul>
+        <li>Amazon USA / DE / UK + own store</li><li>MediaMarkt, Best Buy retail</li><li>B2B2C: hotels, co-working, developers</li><li>Referral program launch</li><li>Series A preparation</li>
+      </ul>
+      <div class="rphase-budget">Revenue-funded + Series A</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Team</div>
+  <div class="team-grid">
+    <div class="team-card"><div class="team-name">Stanislav Timofeev</div><div class="team-role">CEO · Hardware Lead</div><div class="team-bio">20+ years IT. Senior CIO/CDO at international conglomerate. SAP implementation across 5 countries. Hardware architecture and product vision lead.</div></div>
+    <div class="team-card"><div class="team-name">Maria</div><div class="team-role">CPO · Design Lead</div><div class="team-bio">Product and UX design. Industrial design for full device ecosystem. Brand identity, design system, and user experience lead.</div></div>
+    <div class="team-card"><div class="team-name">Mamed Ali</div><div class="team-role">CTO · SaaS Lead</div><div class="team-bio">Full-stack engineer and SaaS architect. Cloud infrastructure, iOS/Android apps, smart home integrations and API platform.</div></div>
+  </div>
+  <div class="note">Pre-incorporation &nbsp;·&nbsp; Founders flexible on jurisdiction &nbsp;·&nbsp; Ready to relocate for the right accelerator or investor program</div>
+</section>
+
+<section>
+  <div class="section-label">Use of Funds · $298K Pre-Seed</div>
+  <div class="funds-grid">
+    <div class="fund-item"><div class="fund-pct">26%</div><div class="fund-label">Hardware R&D</div><div class="fund-amount">~$78K · PCB, firmware, 3D, prototypes</div></div>
+    <div class="fund-item"><div class="fund-pct">13%</div><div class="fund-label">SaaS MVP</div><div class="fund-amount">~$38K · App, backend, cloud</div></div>
+    <div class="fund-item"><div class="fund-pct">9%</div><div class="fund-label">Marketing</div><div class="fund-amount">~$27K · Video, Kickstarter, PR</div></div>
+    <div class="fund-item"><div class="fund-pct">27%</div><div class="fund-label">Operations</div><div class="fund-amount">~$80K · Team, legal, office</div></div>
+  </div>
+  <div class="safe-box">
+    <strong>SAFE · $2.5M cap · 20% discount · ESOP 12%</strong><br>
+    Three exit triggers: (1) Equity round — SAFE converts at cap/discount; (2) Buyback option at 2× within 36 months; (3) Liquidity event — investor receives max(1× investment, converted share).
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <div><div class="footer-link-label">Pitch Deck</div><div class="footer-link-url">vyrda-aq.github.io/deck.html</div></div>
+    <div><div class="footer-link-label">Deck PDF</div><div class="footer-link-url">vyrda-aq.github.io/pitch.pdf</div></div>
+    <div><div class="footer-link-label">BriefLink</div><div class="footer-link-url">brieflink.com/v/aboha</div></div>
+    <div><div class="footer-link-label">Website</div><div class="footer-link-url">vyrda-aq.github.io</div></div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-name">Stanislav Timofeev · Co-founder & CEO</div>
+    <div class="footer-email">stiamon77@gmail.com</div>
+    <div class="footer-date">March 2026 · Pre-Seed · $298K · SAFE</div>
+  </div>
+</footer>
+
+</body>
+</html>
