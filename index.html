@@ -199,14 +199,15 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  min-height: 600px;
+  min-height: 420px; max-height: 520px;
 }
 .device-card img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center center;
-  padding: 32px 24px 64px;
+  max-height: 520px;
+  padding: 24px 24px 64px;
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.15));
   transition: transform .4s ease;
 }
@@ -268,7 +269,7 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .where-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .where-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
 .where-card p + p { margin-top: 8px; }
-.where-card img { width: 100%; border-radius: 12px; margin-top: 16px; display: block; }
+.where-card img { display: block; max-width: 100%; width: auto; height: auto; max-height: 260px; object-fit: contain; border-radius: 12px; margin: 18px auto 0; }
 .where-note { font-size: .82rem; color: var(--muted); margin-top: 20px; }
 
 /* SENSORS */
@@ -296,8 +297,9 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .lineup-wrap {
   border-radius: 24px; overflow: hidden;
   background: var(--ink); position: relative;
+  max-width: 880px; margin: 0 auto;
 }
-.lineup-wrap img { width: 100%; display: block; opacity: .9; }
+.lineup-wrap img { width: 100%; height: auto; display: block; opacity: .9; }
 .lineup-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(0deg, rgba(10,10,10,.8) 0%, transparent 50%);
@@ -391,7 +393,7 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .cta-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,4vw,3rem); color: #fff; letter-spacing: -.025em; margin-bottom: 14px; }
 .cta-title em { font-style: italic; color: #86efac; }
 .cta-sub { font-size: .95rem; color: rgba(255,255,255,.4); margin-bottom: 36px; }
-.cta-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+.cta-form { display: flex; justify-content: center; gap: 10px; max-width: 440px; margin: 0 auto; }
 .cta-form input {
   flex: 1; padding: 14px 20px;
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
