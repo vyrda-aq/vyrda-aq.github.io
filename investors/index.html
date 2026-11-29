@@ -35,8 +35,14 @@ nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
 section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.15; margin-bottom: 10px; }
 .sub { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
-.stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
-.col > .card + .card { margin-top: 24px; }
+.stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
+.stage > .card { display: flex; flex-direction: column; }
+.stage > .card-dark { order: 1; }
+.stage > .c-timeline { order: 2; }
+.stage > .card:last-child { order: 3; }
+.card-dark .rows { margin-top: auto; }
+.card-dark .note-d { color: rgba(255,255,255,.62); font-size: .88rem; line-height: 1.55; margin: 2px 0 18px; }
+.card-dark .rows td { padding: 11px 0; }
 .tlr { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .tlr:last-child { border-bottom: none; padding-bottom: 0; }
 .tlr .m { font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
@@ -66,7 +72,9 @@ h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.15;
 .list li b { display: block; font-weight: 600; font-size: .92rem; }
 .list li span { color: var(--muted); font-size: .85rem; }
 .done { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
-.done div { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 16px; font-size: .85rem; }
+.done > div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; font-size: .85rem; position: relative; }
+.done .ic { font-size: 1.5rem; line-height: 1; margin-bottom: 12px; }
+.done .ok { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; background: #dcfce7; color: var(--green-dark); font-size: .8rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .done b { display: block; font-weight: 600; margin-bottom: 4px; }
 .done span { color: var(--muted); font-size: .8rem; }
 .links { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
@@ -120,7 +128,6 @@ footer a { color: var(--muted); }
     <h2>$20K — ten pre-series vYrda Pro, demo video, company in place.</h2>
     <p class="sub">Working proof of concept on a breadboard, running with Home Assistant. Auto Drive window opener prototype works. Stage 1 funds 10 pre-series vYrda Pro units, demo video and photography, and company setup — everything needed to raise the pre-seed round.</p>
     <div class="stage">
-      <div class="col">
         <div class="card">
           <h3>Use of funds — $20,000 · 7 months</h3>
           <div class="bar">
@@ -134,19 +141,18 @@ footer a { color: var(--muted); }
           <div class="uf" style="border-color:var(--purple)"><div class="t"><span>10% · 1.3 Company setup</span><b>$2K</b></div><div class="d">Jurisdiction agreed with lead investor · incorporation · founders agreement · IP assignment</div></div>
           <div class="uf" style="border-color:#7b8794"><div class="t"><span>5% · 1.4 Buffer</span><b>$1K</b></div><div class="d">Unplanned rework, shipping, parts</div></div>
         </div>
-        <div class="card">
+        <div class="card c-timeline">
           <h3>Timeline</h3>
           <div class="tlr"><div class="m">Month 1–2</div><div><b>PCB design &amp; enclosure</b><span>Schematic, layout, enclosure for print; company setup.</span></div></div>
           <div class="tlr"><div class="m">Month 3–4</div><div><b style="color:var(--purple)">Iteration 1</b><span>10 boards + enclosures, bring-up, firmware.</span></div></div>
           <div class="tlr"><div class="m">Month 5–6</div><div><b style="color:var(--orange)">Iteration 2</b><span>Final pre-series units, CO₂ check against reference.</span></div></div>
           <div class="tlr"><div class="m">Month 7</div><div><b>Demo video &amp; photo</b><span>Pre-seed round opens.</span></div></div>
         </div>
-      </div>
-      <div class="col">
         <div class="card card-dark">
           <div class="k">Investment instrument · standard terms</div>
           <div class="big">$20K</div>
           <div class="s">SAFE · pre-series Pro · 7 months</div>
+          <p class="note-d">Standard terms. Converts into equity at the next priced round — no interest, no maturity date. Jurisdiction for incorporation is agreed with the lead investor.</p>
           <table class="rows" style="color:#fff">
             <tr><td style="color:rgba(255,255,255,.6)">Instrument</td><td>SAFE or equivalent</td></tr>
             <tr><td style="color:rgba(255,255,255,.6)">Valuation cap</td><td>$1.5M</td></tr>
@@ -166,7 +172,6 @@ footer a { color: var(--muted); }
             <li><b>Pre-seed ready</b><span>Data from real units, waitlist, round opens.</span></li>
           </ul>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -177,7 +182,6 @@ footer a { color: var(--muted); }
     <h2>$298K pre-seed — EVT/DVT for four products, SaaS MVP, campaign assets.</h2>
     <p class="sub">Starts with what Stage 1 delivers: 10 pre-series vYrda Pro units, demo video, company in place. Stage 2 funds EVT/DVT for all four products, SaaS MVP and campaign assets. Design freeze at month 4.</p>
     <div class="stage">
-      <div class="col">
       <div class="card">
         <h3>Use of funds — $298,000 · 4 months</h3>
         <div class="bar">
@@ -193,19 +197,18 @@ footer a { color: var(--muted); }
         <div class="uf" style="border-color:#1b2a3a"><div class="t"><span>13% · 1.4 Campaign assets &amp; marketing</span><b>$38K</b></div><div class="d">Months 3–4 · video · photo · 3D renders · landing</div></div>
         <div class="uf" style="border-color:var(--purple)"><div class="t"><span>33% · 1.5 Operations · 7-person team</span><b>$98K</b></div><div class="d">Salaries, office, equipment, legal, buffer</div></div>
       </div>
-      <div class="card">
+      <div class="card c-timeline">
           <h3>Timeline · after Stage 1</h3>
           <div class="tlr"><div class="m">Month 1–2</div><div><b>EVT — PCB rev 2 &amp; enclosure</b><span>Schematic, layout, 3D enclosure, sourcing + SaaS backend.</span></div></div>
           <div class="tlr"><div class="m">Month 2–3</div><div><b style="color:var(--purple)">DVT — assembly &amp; user testing</b><span>Pre-series build, firmware, beta panel, app MVP.</span></div></div>
           <div class="tlr"><div class="m">Month 3–4</div><div><b style="color:var(--orange)">UX iterations &amp; campaign assets</b><span>User feedback → product, video, photo, 3D, landing live.</span></div></div>
           <div class="tlr"><div class="m">Month 4</div><div><b>Design freeze</b><span>Devices · SaaS · assets · waitlist — all ready.</span></div></div>
         </div>
-      </div>
-      <div class="col">
         <div class="card card-dark">
           <div class="k">Investment instrument · standard terms</div>
           <div class="big">$298K</div>
           <div class="s">SAFE · EVT/DVT · 4 months</div>
+          <p class="note-d">Opens after Stage 1 delivers: 10 pre-series vYrda Pro units, demo video, company in place. Same instrument, higher cap.</p>
           <table class="rows" style="color:#fff">
             <tr><td style="color:rgba(255,255,255,.6)">Instrument</td><td>SAFE or equivalent</td></tr>
             <tr><td style="color:rgba(255,255,255,.6)">Valuation cap</td><td>$2.5M</td></tr>
@@ -225,7 +228,6 @@ footer a { color: var(--muted); }
             <li><b>Design freeze</b><span>Validated, documented, next stage ready.</span></li>
           </ul>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -235,14 +237,14 @@ footer a { color: var(--muted); }
     <div class="eyebrow" style="color:var(--green)">Done so far</div>
     <h2>What is already behind us.</h2>
     <div class="done">
-      <div><b>Market &amp; problem research ✓</b><span>Studied indoor air guidelines, analysed competitor devices, documented gaps.</span></div>
-      <div><b>UX/UI + industrial design ✓</b><span>Full UX flow, zone system, LED disc, display layout · 3D models for all product lines.</span></div>
-      <div><b>POC prototype (breadboard) ✓</b><span>CO₂, PM2.5, VOC, NOx, temperature, humidity, pressure, light.</span></div>
-      <div><b>Auto Drive prototype ✓</b><span>Window opener, works with Home Assistant.</span></div>
-      <div><b>Home Assistant integration ✓</b><span>Real sensor data in HA dashboard, thresholds configurable, automations working.</span></div>
-      <div><b>BOM &amp; unit economics ✓</b><span>All 4 devices costed · Pro BOM updated Oct 2026 · subscription mix modelled.</span></div>
-      <div><b>Business plan &amp; financial model ✓</b><span>Hardware + SaaS + Forever Device · unit economics modelled.</span></div>
-      <div><b>Marketing strategy ✓</b><span>Go-to-market plan · audience defined.</span></div>
+      <div><div class="ic">🔍</div><div class="ok">✓</div><b>Market &amp; problem research</b><span>Studied indoor air guidelines, analysed competitor devices, documented gaps.</span></div>
+      <div><div class="ic">🎨</div><div class="ok">✓</div><b>UX/UI + industrial design</b><span>Full UX flow, zone system, LED disc, display layout · 3D models for all product lines.</span></div>
+      <div><div class="ic">🔬</div><div class="ok">✓</div><b>POC prototype (breadboard)</b><span>CO₂, PM2.5, VOC, NOx, temperature, humidity, pressure, light.</span></div>
+      <div><div class="ic">🪟</div><div class="ok">✓</div><b>Auto Drive prototype</b><span>Window opener, works with Home Assistant.</span></div>
+      <div><div class="ic">🏠</div><div class="ok">✓</div><b>Home Assistant integration</b><span>Real sensor data in HA dashboard, thresholds configurable, automations working.</span></div>
+      <div><div class="ic">🧾</div><div class="ok">✓</div><b>BOM &amp; unit economics</b><span>All 4 devices costed · Pro BOM updated Oct 2026 · subscription mix modelled.</span></div>
+      <div><div class="ic">📊</div><div class="ok">✓</div><b>Business plan &amp; financial model</b><span>Hardware + SaaS + Forever Device · unit economics modelled.</span></div>
+      <div><div class="ic">📣</div><div class="ok">✓</div><b>Marketing strategy</b><span>Go-to-market plan · audience defined.</span></div>
     </div>
     <div class="note">Unit economics — model in the data room; validated figures after the first pre-series batch.</div>
   </div>
