@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /deck.html
+Disallow: /vyrda_onepager.html
+Disallow: /pitch.pdf
+Sitemap: https://myvyrda.com/sitemap.xml
