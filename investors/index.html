@@ -78,10 +78,13 @@ h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.15;
 .done b { display: block; font-weight: 600; margin-bottom: 4px; }
 .done span { color: var(--muted); font-size: .8rem; }
 .links { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-.links a { display: block; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 20px; text-decoration: none; color: var(--ink); }
-.links a:hover { border-color: var(--green); }
-.links a b { display: block; font-weight: 600; margin-bottom: 4px; }
+.links a { display: flex; flex-direction: column; gap: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .2s, border-color .2s; }
+.links a:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.07); }
+.links .ic { font-size: 1.6rem; line-height: 1; margin-bottom: 8px; }
+.links a b { display: block; font-weight: 600; font-size: 1rem; }
 .links a span { color: var(--muted); font-size: .85rem; }
+.links .go { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); font-weight: 500; font-size: .9rem; }
+.links a:hover .go { text-decoration: underline; }
 .note { font-size: .88rem; color: var(--muted); background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-top: 24px; }
 .contact { text-align: center; padding: 72px 0; }
 .contact a.btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 100px; font-weight: 500; }
@@ -255,9 +258,9 @@ footer a { color: var(--muted); }
     <div class="eyebrow" style="color:var(--green)">Materials</div>
     <h2>Deck, PDF, one-pager.</h2>
     <div class="links">
-      <a href="/deck.html"><b>Pitch deck (web)</b><span>14 slides · opens in the browser</span></a>
-      <a href="/pitch.pdf"><b>Pitch deck (PDF)</b><span>Same deck, for download</span></a>
-      <a href="/vyrda_onepager.html"><b>Investor one-pager</b><span>Stage 1 · December 2026</span></a>
+      <a href="/deck.html"><div class="ic">🖥️</div><b>Pitch deck (web)</b><span>14 slides · opens in the browser</span><span class="go">Open deck →</span></a>
+      <a href="/pitch.pdf"><div class="ic">📄</div><b>Pitch deck (PDF)</b><span>Same deck, for download</span><span class="go">Download PDF ↓</span></a>
+      <a href="/vyrda_onepager.html"><div class="ic">📋</div><b>Investor one-pager</b><span>Stage 1 · December 2026</span><span class="go">Open one-pager →</span></a>
     </div>
     <div class="note">Data room (unit economics, financial model, BOM, roadmap) — on request after a first call. Jurisdiction for incorporation is agreed with the lead investor; instrument — SAFE or equivalent.</div>
   </div>
