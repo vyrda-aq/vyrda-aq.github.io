@@ -91,8 +91,11 @@ a.hero-badge { text-decoration: none; }
   color: #4ade80; font-family: 'DM Mono', monospace;
   font-size: .72rem; font-weight: 500; letter-spacing: .05em;
   padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+  white-space: nowrap; max-width: 100%;
   animation: fadeUp .6s ease both;
 }
+.hero-badge .hb-next { opacity: .75; }
+@media (max-width: 560px) { .hero-badge { font-size: .66rem; letter-spacing: .03em; padding: 6px 12px; } .hero-badge .hb-next { display: none; } }
 .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
 
@@ -451,7 +454,7 @@ footer {
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <a class="hero-badge" href="/investors/"><span class="badge-dot"></span>Stage 1 · Raising $20K · SAFE, $1.5M cap → Stage 2 · Pre-seed $298K</a>
+    <a class="hero-badge" href="/investors/"><span class="badge-dot"></span>Stage 1 · Raising $20K · SAFE $1.5M cap<span class="hb-next"> → Stage 2 · $298K</span></a>
     <h1 class="hero-title">The air you breathe<br>is <em>invisible.</em><br>Not anymore.</h1>
     <p class="hero-sub">vYrda is an ecosystem combining indoor + outdoor air quality monitoring, automatic ventilation control, and SaaS — giving every household complete control over the air they breathe.</p>
     <div class="hero-form">
