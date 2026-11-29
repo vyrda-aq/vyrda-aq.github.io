@@ -13,9 +13,9 @@
     --bg: #0a0a0a; --bg2: #111111; --bg3: #181818;
     --border: rgba(255,255,255,0.08); --text: #e8e8e8; --muted: #888; --dim: #555;
   }
-  body { background: var(--bg); color: var(--text); font-family: 'Syne','Trebuchet MS',sans-serif; font-size: 15px; line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 56px 40px 80px; }
+  body { background: var(--bg); color: var(--text); font-family: 'Outfit','Trebuchet MS',sans-serif; font-size: 15px; line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 56px 40px 80px; }
   header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
-  .logo { font-size: 42px; font-weight: 800; letter-spacing: -2px; color: #fff; line-height: 1; }
+  .logo { font-size: 42px; font-weight: 600; letter-spacing: -1px; color: #fff; line-height: 1; }
   .logo span { color: var(--green); }
   .tagline { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 6px; font-family: 'DM Mono','Courier New',monospace; }
   .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
@@ -23,11 +23,11 @@
   .badge-green { border-color: var(--green); color: var(--green); background: var(--green-light); }
   .badge-dim { border-color: var(--border); color: var(--dim); }
   .raise-block { text-align: right; }
-  .raise-amount { font-size: 48px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: -2px; }
+  .raise-amount { font-size: 48px; font-weight: 600; color: var(--green); line-height: 1; letter-spacing: -1px; }
   .raise-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
   .raise-terms { font-size: 12px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; margin-top: 4px; line-height: 1.7; }
   .hero { border-left: 3px solid var(--green); padding: 24px 28px; background: var(--bg2); border-radius: 4px; margin-bottom: 56px; }
-  .hero h1 { font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -0.5px; color: #fff; margin-bottom: 12px; }
+  .hero h1 { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.5px; color: #fff; margin-bottom: 12px; }
   .hero h1 em { font-style: normal; color: var(--green); }
   .hero p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 680px; }
   section { margin-bottom: 52px; }
@@ -35,12 +35,12 @@
   .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
   .metrics { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
   .metric { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 16px; }
-  .metric-val { font-size: 28px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
+  .metric-val { font-size: 28px; font-weight: 600; color: var(--green); line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
   .metric-val.white { color: #fff; }
   .metric-lbl { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 24px; }
-  .card-title { font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; font-family: 'DM Mono','Courier New',monospace; }
+  .card-title { font-size: 11px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; font-family: 'DM Mono','Courier New',monospace; }
   .pollutants { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .pollutant { display: flex; gap: 10px; }
   .p-tag { font-family: 'DM Mono','Courier New',monospace; font-size: 12px; font-weight: 500; color: var(--orange); min-width: 42px; padding-top: 1px; }
@@ -48,28 +48,28 @@
   .sol-points { display: flex; flex-direction: column; gap: 16px; }
   .sol-point { display: flex; gap: 14px; align-items: flex-start; }
   .sol-icon { font-size: 20px; min-width: 24px; }
-  .sol-label { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .sol-label { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 2px; }
   .sol-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
   .integrations { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
   .int-pill { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; padding: 3px 8px; border: 1px solid var(--border); border-radius: 2px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
   .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
   .product-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
-  .prod-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-  .prod-price { font-size: 18px; font-weight: 800; color: var(--green); margin-bottom: 8px; font-family: 'DM Mono','Courier New',monospace; letter-spacing: -0.5px; }
+  .prod-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .prod-price { font-size: 18px; font-weight: 600; color: var(--green); margin-bottom: 8px; font-family: 'DM Mono','Courier New',monospace; letter-spacing: -0.5px; }
   .prod-specs { font-size: 12px; color: var(--dim); line-height: 1.6; }
   .kit-note { margin-top: 12px; padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); }
   .g { color: var(--green); }
   .sub-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
   .sub-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
   .sub-card.best { border-color: var(--green); background: rgba(22,163,74,0.04); }
-  .sub-tier { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-family: 'DM Mono','Courier New',monospace; }
-  .sub-price { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -0.5px; }
+  .sub-tier { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-family: 'DM Mono','Courier New',monospace; }
+  .sub-price { font-size: 22px; font-weight: 600; color: #fff; line-height: 1; letter-spacing: -0.5px; }
   .sub-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
   .sub-feat { font-size: 12px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
   .sub-usp { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
   .sub-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
   .sub-stat { padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; }
-  .sub-stat-val { font-size: 22px; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+  .sub-stat-val { font-size: 22px; font-weight: 600; color: var(--green); letter-spacing: -0.5px; }
   .sub-stat-val.white { color: #fff; }
   .sub-stat-lbl { font-size: 10px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -82,7 +82,7 @@
   .mbar { display: flex; flex-direction: column; gap: 6px; }
   .mbar-header { display: flex; justify-content: space-between; align-items: baseline; }
   .mbar-name { font-size: 12px; font-family: 'DM Mono','Courier New',monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .mbar-val { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .mbar-val { font-size: 18px; font-weight: 600; color: #fff; letter-spacing: -0.5px; }
   .mbar-track { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
   .mbar-fill { height: 100%; border-radius: 3px; background: var(--green); opacity: 0.7; }
   .traction-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
@@ -92,19 +92,19 @@
   .rphase { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
   .rphase.active { border-color: var(--green); }
   .rphase-num { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
-  .rphase-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .rphase-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 12px; }
   .rphase ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
   .rphase li { font-size: 13px; color: var(--muted); padding-left: 12px; position: relative; line-height: 1.5; }
   .rphase li::before { content: '›'; position: absolute; left: 0; color: var(--green); }
   .rphase-budget { font-size: 13px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); font-weight: 500; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
   .team-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
-  .team-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .team-name { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 2px; }
   .team-role { font-size: 10px; font-family: 'DM Mono','Courier New',monospace; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
   .team-bio { font-size: 13px; color: var(--muted); line-height: 1.6; }
   .funds-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
   .fund-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 18px 16px; }
-  .fund-pct { font-size: 32px; font-weight: 800; color: var(--green); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+  .fund-pct { font-size: 32px; font-weight: 600; color: var(--green); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
   .fund-label { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
   .fund-amount { font-size: 12px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; }
   .safe-box { margin-top: 14px; padding: 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); line-height: 1.7; }
@@ -160,10 +160,10 @@
   <div class="section-label">Key Metrics</div>
   <div class="metrics">
     <div class="metric"><div class="metric-val">$20K</div><div class="metric-lbl">Stage 1 · raising now</div></div>
-    <div class="metric"><div class="metric-val white">$298K</div><div class="metric-lbl">Stage 2 · pre-seed, next</div></div>
-    <div class="metric"><div class="metric-val">2</div><div class="metric-lbl">Working prototypes · sensor + Auto Drive</div></div>
-    <div class="metric"><div class="metric-val white">TRL 4–5</div><div class="metric-lbl">POC on breadboard · HA integration live</div></div>
-    <div class="metric"><div class="metric-val">4</div><div class="metric-lbl">Product lines designed · 3D models</div></div>
+    <div class="metric"><div class="metric-val white">$298K</div><div class="metric-lbl">Stage 2 · pre-seed next</div></div>
+    <div class="metric"><div class="metric-val">2</div><div class="metric-lbl">Prototypes · sensor + Auto Drive</div></div>
+    <div class="metric"><div class="metric-val white">TRL 4–5</div><div class="metric-lbl">POC on breadboard · HA live</div></div>
+    <div class="metric"><div class="metric-val">4</div><div class="metric-lbl">Product lines · 3D models</div></div>
   </div>
 </section>
 
