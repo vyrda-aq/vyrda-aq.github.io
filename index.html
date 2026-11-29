@@ -272,6 +272,13 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .where-card img { display: block; max-width: 100%; width: auto; height: auto; max-height: 260px; object-fit: contain; border-radius: 12px; margin: 18px auto 0; }
 .where-note { font-size: .82rem; color: var(--muted); margin-top: 20px; }
 
+/* LIGHTBOX */
+.zoomable { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 1000; background: rgba(5,8,15,.92); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lb.open { display: flex; }
+.lb img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lb-close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 22px; line-height: 42px; text-align: center; cursor: pointer; }
+
 /* SENSORS */
 .sensors-wrap {
   background: var(--ink2); border-radius: 24px; padding: 56px 48px;
@@ -300,6 +307,7 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
   max-width: 880px; margin: 0 auto;
 }
 .lineup-wrap img { width: 100%; height: auto; display: block; opacity: .9; }
+.lineup-overlay { pointer-events: none; }
 .lineup-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(0deg, rgba(10,10,10,.8) 0%, transparent 50%);
@@ -795,6 +803,23 @@ footer {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><button class="lb-close" id="lbClose" aria-label="Close">×</button><img id="lbImg" src="" alt=""></div>
+<script>
+  (function () {
+    var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+    var sel = '.device-card img, .lineup-wrap img, .where-card img';
+    document.querySelectorAll(sel).forEach(function (img) {
+      img.classList.add('zoomable'); img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button');
+      function open() { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    function close() { lb.classList.remove('open'); lbImg.src = ''; document.body.style.overflow = ''; }
+    lb.addEventListener('click', close);
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dea04926f94a41c29dbfbefcea918b8c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
