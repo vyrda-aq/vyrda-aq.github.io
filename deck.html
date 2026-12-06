@@ -41,7 +41,7 @@ html, body {
 .tb-sep { width: 1px; height: 18px; background: rgba(255,255,255,.1); flex-shrink: 0; }
 .tb-label {
   font-family: 'DM Mono', monospace;
-  font-size: .62rem; color: rgba(255,255,255,.28);
+  font-size: .62rem; color: rgba(255,255,255,.6);
   letter-spacing: .07em; text-transform: uppercase; flex-shrink: 0;
 }
 .spacer { flex: 1; }
@@ -64,7 +64,7 @@ html, body {
 .nav-btn svg { width: 15px; height: 15px; pointer-events: none; }
 .nav-counter {
   font-family: 'DM Mono', monospace;
-  font-size: .7rem; color: rgba(255,255,255,.4);
+  font-size: .7rem; color: rgba(255,255,255,.6);
   min-width: 48px; text-align: center; padding: 0 4px;
 }
 
@@ -158,7 +158,7 @@ html, body {
   display: flex; align-items: center;
   padding: 0 20px; gap: 14px;
 }
-.bb-txt { font-family: 'DM Mono', monospace; font-size: .62rem; color: rgba(255,255,255,.2); flex-shrink: 0; }
+.bb-txt { font-family: 'DM Mono', monospace; font-size: .62rem; color: rgba(255,255,255,.6); flex-shrink: 0; }
 .progress {
   flex: 1; height: 4px;
   background: rgba(255,255,255,.07);
@@ -211,7 +211,7 @@ html, body {
   font-size: 1.1rem; transition: background .15s;
 }
 .fs-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
-.fs-counter { font-family: 'DM Mono', monospace; font-size: .7rem; color: rgba(255,255,255,.35); min-width: 52px; text-align: center; }
+.fs-counter { font-family: 'DM Mono', monospace; font-size: .7rem; color: rgba(255,255,255,.6); min-width: 52px; text-align: center; }
 .fs-close {
   margin-left: auto;
   padding: 7px 14px; border-radius: 8px;
@@ -251,7 +251,7 @@ html, body {
 <header class="topbar">
   <a href="/" class="tb-logo">v<span>Y</span>rda</a>
   <div class="tb-sep"></div>
-  <div class="tb-label">Investor Deck · Stage 1 · $20K</div>
+  <div class="tb-label">Investor Deck · Pre-seed · $420K</div>
   <div class="spacer"></div>
 
   <div class="nav-group">
@@ -261,7 +261,7 @@ html, body {
     <button class="nav-btn" id="btnPrev" title="Prev ←">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
-    <div class="nav-counter"><span id="cur">1</span> / <span id="tot">14</span></div>
+    <div class="nav-counter"><span id="cur">1</span> / <span id="tot">15</span></div>
     <button class="nav-btn" id="btnNext" title="Next →">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
@@ -315,7 +315,7 @@ html, body {
   <div class="fs-bar">
     <div class="fs-nav">
       <button class="fs-btn" id="fsPrev">‹</button>
-      <div class="fs-counter" id="fsCtr">1 / 14</div>
+      <div class="fs-counter" id="fsCtr">1 / 15</div>
       <button class="fs-btn" id="fsNext">›</button>
     </div>
     <div class="fs-progress" id="fsProgress"><div class="fs-progress-fill" id="fsProgFill"></div></div>
@@ -325,7 +325,7 @@ html, body {
 
 <script>
 (function () {
-  var TOTAL = 14;
+  var TOTAL = 15;
   var BASE  = 'images/';          // path from repo root
   var cur   = 1;
   var fsPage = 1;
