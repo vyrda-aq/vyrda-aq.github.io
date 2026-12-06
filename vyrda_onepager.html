@@ -38,7 +38,7 @@
   .metric-val { font-size: 28px; font-weight: 600; color: var(--green); line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
   .metric-val.white { color: #fff; }
   .metric-lbl { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .two-col > * { min-width: 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
   .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 24px; }
   .card-title { font-size: 11px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; font-family: 'DM Mono','Courier New',monospace; }
   .pollutants { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -80,7 +80,7 @@
   .chk { color: var(--green); } .crs { color: var(--dim); } .par { color: var(--orange); }
   .market-bars { display: flex; flex-direction: column; gap: 16px; }
   .mbar { display: flex; flex-direction: column; gap: 6px; }
-  .mbar-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .mbar-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .mbar-val { flex-shrink: 0; }
   .mbar-name { font-size: 12px; font-family: 'DM Mono','Courier New',monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .mbar-val { font-size: 18px; font-weight: 600; color: #fff; letter-spacing: -0.5px; }
   .mbar-track { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
@@ -246,7 +246,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
           <tr><td>Apollo AIR-1</td><td class="chk">✓</td><td class="crs">✗</td><td class="par">~ via HA</td><td class="crs">✗</td><td>$110–200</td></tr>
           <tr><td>IQAir AirVisual Pro</td><td class="chk">✓</td><td class="chk">✓</td><td class="crs">✗</td><td class="par">~</td><td>$329.99</td></tr>
           <tr><td>VELUX ACTIVE (KIX 300)</td><td class="chk">✓</td><td class="crs">✗</td><td class="par">VELUX windows only</td><td class="crs">✗</td><td>$328–374</td></tr>
-          <tr class="vyrda"><td>vYrda Pro</td><td class="chk">✓</td><td class="par">planned</td><td class="par">prototype</td><td class="par">planned</td><td>$145 target</td></tr>
+          <tr class="vyrda"><td>vYrda Pro</td><td class="chk">✓</td><td class="par">planned</td><td class="par">prototype</td><td class="par">planned</td><td>$140–150 target</td></tr>
         </tbody>
       </table>
       <p style="font-size:12px;color:var(--green);margin-top:14px;font-weight:600;">Full loop — measure → understand → act: via Home Assistant today, natively with Auto Drive. Competitor prices: US retail, December 2026 (IKEA, Sonoff, Apollo, IQAir — official stores; VELUX — Ferguson, Home Depot).</p>
