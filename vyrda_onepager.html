@@ -38,7 +38,7 @@
   .metric-val { font-size: 28px; font-weight: 600; color: var(--green); line-height: 1; letter-spacing: -1px; margin-bottom: 6px; }
   .metric-val.white { color: #fff; }
   .metric-lbl { font-size: 11px; color: var(--muted); font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .two-col > * { min-width: 0; }
   .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 24px; }
   .card-title { font-size: 11px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; font-family: 'DM Mono','Courier New',monospace; }
   .pollutants { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -143,7 +143,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
 <header>
   <div>
     <a class="logo" href="/" title="Back to myvyrda.com">v<span>Y</span>rda</a>
-    <div class="tagline">Air Quality You Can Measure · Control · Act On</div>
+    <div class="tagline">Sensors that measure, explain and fix the air in your home — automatically</div>
     <div class="badges">
       <span class="badge badge-green">Pre-seed · Pre-company</span>
       <span class="badge badge-dim">Hardware + SaaS</span>
@@ -170,7 +170,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
     <div class="metric"><div class="metric-val white">$400K</div><div class="metric-lbl">Second close · next</div></div>
     <div class="metric"><div class="metric-val">2</div><div class="metric-lbl">Prototypes · sensor + Auto Drive</div></div>
     <div class="metric"><div class="metric-val white">TRL 4–5</div><div class="metric-lbl">POC on breadboard · HA live</div></div>
-    <div class="metric"><div class="metric-val">4</div><div class="metric-lbl">Product lines · 3D models</div></div>
+    <div class="metric"><div class="metric-val">11 mo</div><div class="metric-lbl">To campaign-ready · 5 + 6</div></div>
   </div>
 </section>
 
@@ -214,12 +214,12 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
 <section>
   <div class="section-label">Product Line</div>
   <div class="product-grid">
-    <div class="product-card"><div class="prod-name">vYrda Pro · in development</div><div class="prod-price">$145 target</div><div class="prod-specs">8 parameters · 2 IPS displays (rectangular + round) · LED zone indicators · 10 swappable colour panels · Wall or desk · 107 × 55 × 18 mm</div></div>
+    <div class="product-card"><div class="prod-name">vYrda Pro · in development</div><div class="prod-price">$140–150 target</div><div class="prod-specs">8 parameters · 2 IPS displays (rectangular + round) · LED zone indicators · 10 swappable colour panels · Wall or desk · 107 × 55 × 18 mm</div></div>
     <div class="product-card"><div class="prod-name">Lite · planned</div><div class="prod-price">$100 target</div><div class="prod-specs">8 parameters · Compact enclosure · No display · Same sensors as Pro · Budget per-room option</div></div>
     <div class="product-card"><div class="prod-name">Outdoor · planned</div><div class="prod-price">$100 target</div><div class="prod-specs">Outdoor · No CO₂ sensor · Weatherproof · PM2.5 / VOC / NOx / humidity / temp</div></div>
     <div class="product-card"><div class="prod-name">Auto Drive · prototype</div><div class="prod-price">$100–120 target</div><div class="prod-specs">Wi-Fi window opener · chain actuator for hinged windows (prototype) or linear actuator for sliding windows (planned) · Triggered by sensor readings · Works via Home Assistant today<br><span>US: linear actuator for hung windows (planned) or ventilation via smart thermostat — HVAC fan / ERV through Home Assistant (planned)</span></div></div>
   </div>
-  <div class="kit-note"><span class="g"><strong>Target retail prices, BOM v1.3 (March 2026).</strong></span> Pro BOM re-costed at live distributor prices in October 2026 — detail and unit economics in the data room.</div>
+  <div class="kit-note"><span class="g"><strong>Target retail prices, December 2026.</strong></span> Pro BOM re-costed at live distributor prices in October 2026 — detail and unit economics in the data room.</div>
 </section>
 
 <section>
@@ -230,7 +230,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
     <div class="sub-card"><div class="sub-tier">Premium</div><div class="sub-price">$9.99 <span>/mo</span></div><div class="sub-feat">+ Auto Drive &amp; AI · Extended warranty · Health reports · PDF export</div></div>
     <div class="sub-card"><div class="sub-tier">Forever Device · separate plan</div><div class="sub-price">$3 <span>/sensor/mo</span></div><div class="sub-usp">Device replaced every 5 yrs</div><div class="sub-feat">Take-back included · Always current sensors · One tier · no app subscription required</div></div>
   </div>
-  <div class="note">Unit economics — model in the data room; validated figures after the first pre-series batch.</div>
+  <div class="note">Unit economics (model, not validated by sales): avg kit $604 · LTV $481 per direct-sales household · CAC $150 · LTV/CAC 3.2×. Financial model v0.9.5; detail in the data room.</div>
 </section>
 
 <section>
@@ -254,11 +254,9 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
     <div class="card">
       <div class="card-title">Market Opportunity</div>
       <div class="market-bars">
-        <div class="mbar"><div class="mbar-header"><span class="mbar-name">Indoor air quality monitors, global 2025 (MarketsandMarkets)</span><span class="mbar-val">$5.9B</span></div><div class="mbar-track"><div class="mbar-fill" style="width:100%"></div></div></div>
-        <div class="mbar"><div class="mbar-header"><span class="mbar-name">Smart IAQ sensors, 2025 (P&amp;S Intelligence)</span><span class="mbar-val">$2.2B</span></div><div class="mbar-track"><div class="mbar-fill" style="width:38%"></div></div></div>
-        <div class="mbar"><div class="mbar-header"><span class="mbar-name">TAM · households in our 6 launch markets (national statistics)</span><span class="mbar-val">960M</span></div></div>
-        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SAM · US homes with a smart-home device that use an air purifier (Parks Associates 2025 × CDC 2023); EU, UK, Asia — expansion, not sized</span><span class="mbar-val">20.5M</span></div></div>
-        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SOM · households by month 36 (financial model v0.9.5, base case)</span><span class="mbar-val">5,600</span></div></div>
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">TAM · indoor air-quality monitors, all segments, 2025 → $13.2B by 2035 (MarketsandMarkets)</span><span class="mbar-val">$5.9B</span></div></div>
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SAM · per year — US potential at our price, not current spend (20.5M homes × $121/yr hardware)</span><span class="mbar-val">$2.5B</span></div></div>
+        <div class="mbar"><div class="mbar-header"><span class="mbar-name">SOM · year-3 revenue, model plan · 5,600 households by month 36 (financial model v0.9.5)</span><span class="mbar-val">$2.0M</span></div></div>
       </div>
       <div class="traction-list">
         <div class="traction-item"><div class="tdot"></div><span>Working POC on a breadboard — 8 parameters, Home Assistant integration live</span></div>
@@ -304,7 +302,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
   <div class="section-label">Team</div>
   <div class="team-grid">
     <div class="team-card"><div class="team-name">Stanislav Timofeev</div><div class="team-role">Co-founder &amp; CEO · Hardware Lead</div><div class="team-bio">20 years in IT · former CEO, CIO and CDO. SAP implementations across multiple countries. Built the working prototypes himself — the sensor and the Auto Drive window opener, hardware and firmware.</div></div>
-    <div class="team-card"><div class="team-name">Mary Timofeeva</div><div class="team-role">Co-founder &amp; CPO · Design · Brand · Investor Relations</div><div class="team-bio">Product and UX design. Industrial design for full device ecosystem. Brand identity, design system, and user experience lead.</div></div>
+    <div class="team-card"><div class="team-name">Mary Timofeeva</div><div class="team-role">Co-founder &amp; CPO · Design, Brand &amp; Investor Relations</div><div class="team-bio">Product and UX design. Industrial design for full device ecosystem. Brand identity, design system, and user experience lead.</div></div>
     <div class="team-card"><div class="team-name">Mamed Khalilov</div><div class="team-role">Co-founder &amp; CTO</div><div class="team-bio">Full-stack engineer and SaaS architect. Cloud infrastructure, iOS/Android apps, smart home integrations and API platform.</div></div>
   </div>
   <div class="note">Pre-incorporation &nbsp;·&nbsp; Jurisdiction agreed with lead investor &nbsp;·&nbsp; Ready to relocate for the right accelerator or investor program</div>
@@ -336,6 +334,7 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
     <div class="footer-email"><a href="mailto:stanislav@myvyrda.com?subject=vYrda%20%E2%80%94%20investor%20enquiry">stanislav@myvyrda.com</a></div>
     <div class="footer-name" style="margin-top:10px">Mary Timofeeva · Co-founder &amp; CPO</div>
     <div class="footer-email"><a href="mailto:mary@myvyrda.com?subject=vYrda%20%E2%80%94%20investor%20enquiry">mary@myvyrda.com</a></div>
+    <div class="footer-email" style="margin-top:10px">Next step: email stanislav@myvyrda.com or call Mary: <a href="tel:+381638084993">+381 63 808 4993</a></div>
     <div class="footer-date">December 2026 · Pre-seed $420K · first close $20K · SAFE</div>
   </div>
 </footer>
