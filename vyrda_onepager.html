@@ -132,9 +132,10 @@
     th { font-size: 9px; letter-spacing: .04em; padding: 8px 4px; }
     td { font-size: 12px; padding: 9px 4px; }
     th:first-child, td:first-child { padding-left: 0; }
-    th, td { overflow-wrap: anywhere; }
+    th { letter-spacing: 0; } td { font-size: 11px; } td:first-child { overflow-wrap: break-word; }
     .two-col, .roadmap, .team-grid { grid-template-columns: minmax(0,1fr); }
-    .card { min-width: 0; }
+    .card { min-width: 0; padding-left: 14px; padding-right: 14px; }
+    th { padding: 8px 3px; } td { padding: 9px 3px; }
     .pollutants { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .pollutant > * { min-width: 0; overflow-wrap: anywhere; }
   }
   @media (max-width: 420px) { .metrics, .product-grid, .sub-grid, .funds-grid { grid-template-columns: 1fr; } }
