@@ -275,6 +275,18 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .where-card p + p { margin-top: 8px; }
 .where-card img { display: block; max-width: 100%; width: auto; height: auto; max-height: 260px; object-fit: contain; border-radius: 12px; margin: 18px auto 0; }
 .where-note { font-size: .95rem; color: var(--muted); margin-top: 20px; }
+.ha-proof { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,340px); gap: 48px; align-items: center; margin-top: 40px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+.ha-proof > * { min-width: 0; }
+.ha-proof h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ha-proof p { font-size: 1rem; color: var(--muted); line-height: 1.65; }
+.ha-proof p + p { margin-top: 10px; }
+.ha-proof ul { list-style: none; margin: 18px 0 0; padding: 0; }
+.ha-proof li { font-size: .98rem; line-height: 1.55; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.ha-proof .ha-src { font-size: .85rem; margin-top: 14px; }
+.ha-proof figure { margin: 0; }
+.ha-proof figure img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
+.ha-proof figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+@media (max-width: 860px) { .ha-proof { grid-template-columns: minmax(0,1fr); padding: 24px; gap: 28px; } .ha-proof figure { max-width: 340px; margin: 0 auto; } }
 
 /* LIGHTBOX */
 .zoomable { cursor: zoom-in; }
@@ -702,6 +714,24 @@ footer {
     </div>
   </div>
   <p class="where-note"><span class="st st-plan">Planned</span>Lite, Outdoor, app &amp; subscription, Forever Device, Apple Home / Google Home / Alexa / Matter.</p>
+  <div class="ha-proof reveal">
+    <div>
+      <h3>Running in Home Assistant<span class="st st-live">Live</span></h3>
+      <p>Our breadboard prototype in Home Assistant, connected over MQTT. A real screenshot from 8 December 2026, not a mock-up.</p>
+      <p>Colour shifts smoothly from green to red as the air gets worse. Here PM2.5 is 45&nbsp;µg/m³, three times the WHO 24-hour guideline of 15, so the card has moved into the red zone; CO₂ at 562&nbsp;ppm stays green.</p>
+      <ul>
+        <li><b>CO₂</b> — green up to 1,000&nbsp;ppm, red above 1,500, alarm above 2,000</li>
+        <li><b>PM2.5</b> — green up to 15&nbsp;µg/m³, red above 35, alarm above 125</li>
+        <li><b>VOC &amp; NOx</b> — Sensirion indices, measured against the room’s own 24-hour average</li>
+        <li>Every threshold is adjustable in Home Assistant</li>
+      </ul>
+      <p class="ha-src">Default zones are based on WHO 2021, the US EPA Air Quality Index, Germany’s Federal Environment Agency and Health Canada.</p>
+    </div>
+    <figure>
+      <img src="images/ha-dashboard.webp" width="720" height="1058" loading="lazy" alt="Home Assistant dashboard on a phone showing vYrda readings: CO2 562 ppm green, VOC index 103 green, PM2.5 45 µg/m³ red, NOx index 1 green, temperature 24.2 °C, humidity 59.7 %, light 0 lux, pressure 761 mmHg">
+      <figcaption>vYrda prototype in the Home Assistant app</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- SENSORS -->
@@ -869,7 +899,7 @@ footer {
 <script>
   (function () {
     var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
-    var sel = '.device-card img', closeBtn = document.getElementById('lbClose'), lastTrigger = null;
+    var sel = '.device-card img, .ha-proof figure img', closeBtn = document.getElementById('lbClose'), lastTrigger = null;
     document.querySelectorAll(sel).forEach(function (img) {
       img.classList.add('zoomable'); img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button');
       function open() { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lastTrigger = img; closeBtn.focus(); }
