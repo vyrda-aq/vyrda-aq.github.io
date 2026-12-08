@@ -286,6 +286,9 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
 .ha-proof figure { margin: 0; }
 .ha-proof figure img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
 .ha-proof figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+.ha-thumb { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.ha-thumb img { display: block; flex: none; width: 120px; height: 150px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); }
+.ha-thumb span { font-size: .9rem; color: var(--muted); line-height: 1.5; }
 @media (max-width: 860px) { .ha-proof { grid-template-columns: minmax(0,1fr); padding: 24px; gap: 28px; } .ha-proof figure { max-width: 340px; margin: 0 auto; } }
 
 /* LIGHTBOX */
@@ -726,6 +729,7 @@ footer {
         <li>Every threshold is adjustable in Home Assistant</li>
       </ul>
       <p class="ha-src">Default zones are based on WHO 2021, the US EPA Air Quality Index, Germany’s Federal Environment Agency and Health Canada.</p>
+      <div class="ha-thumb"><img src="images/ha-settings.webp" width="458" height="1369" loading="lazy" alt="vYrda settings in Home Assistant: firmware 3.1.1 over MQTT, display brightness, buzzer and vibration alarms, and green, orange and danger thresholds for CO2, NOx, PM2.5 and VOC"><span>Device settings in Home Assistant: zone thresholds, display brightness, sound and vibration alarms. Tap or click to enlarge.</span></div>
     </div>
     <figure>
       <img src="images/ha-dashboard.webp" width="720" height="1058" loading="lazy" alt="Home Assistant dashboard on a phone showing vYrda readings: CO2 562 ppm green, VOC index 103 green, PM2.5 45 µg/m³ red, NOx index 1 green, temperature 24.2 °C, humidity 59.7 %, light 0 lux, pressure 761 mmHg">
@@ -899,7 +903,7 @@ footer {
 <script>
   (function () {
     var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
-    var sel = '.device-card img, .ha-proof figure img', closeBtn = document.getElementById('lbClose'), lastTrigger = null;
+    var sel = '.device-card img, .ha-proof figure img, .ha-thumb img', closeBtn = document.getElementById('lbClose'), lastTrigger = null;
     document.querySelectorAll(sel).forEach(function (img) {
       img.classList.add('zoomable'); img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button');
       function open() { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lastTrigger = img; closeBtn.focus(); }
