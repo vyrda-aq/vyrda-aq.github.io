@@ -442,7 +442,6 @@ footer {
 /* RESPONSIVE */
 @media (max-width: 960px) {
   nav { padding: 16px 24px; }
-  .nav-links { display: none; }
   .hero { flex-direction: column; align-items: stretch; min-height: 0; background: #050505; }
   .hero-bg { position: relative; inset: auto; order: 2; height: 100vw; max-height: 600px; background-position: 78% top; }
   .hero-bg::after { display: none; }
@@ -472,8 +471,26 @@ footer {
 @media (max-width: 360px) { .hero-badge { white-space: normal; text-align: center; line-height: 1.5; } .status-legend { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .fc-row { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .fc-val { white-space: nowrap; }
 }
+.forever-wrap > * { min-width: 0; }
+@media (max-width: 960px) { .forever-wrap { padding: 40px 24px; gap: 32px; border-radius: 22px; } .forever-card { padding: 22px; } }
+/* MOBILE MENU */
+.nav-mobile { display: none; }
+@media (max-width: 960px) {
+  .nav-mobile { display: flex; align-items: center; gap: 10px; }
+  .nav-mobile .nav-cta { text-decoration: none; font-size: .9rem; padding: 12px 18px 14px; line-height: 1.2; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-toggle { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; padding: 0; }
+  .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  nav .nav-links { display: none; }
+  nav.open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #fafaf9; padding: 4px 24px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+  nav.open .nav-links a { display: block; padding: 14px 0; font-size: 1.05rem; color: var(--ink); border-bottom: 1px solid var(--line); }
+  nav.open .nav-links a:last-of-type { border-bottom: none; }
+  nav.open .nav-links a.nav-cta { display: none; }
+}
+
 
 /* SCROLL ANIMATIONS */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
@@ -490,7 +507,8 @@ footer {
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo">vYrda</a>
-  <div class="nav-links">
+  <div class="nav-mobile"><a href="#waitlist" class="nav-cta">Join waitlist</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  <div class="nav-links" id="nav-menu">
     <a href="#problem">Problem</a>
     <a href="#solution">Solution</a>
     <a href="#forever">Forever Device</a>
@@ -865,5 +883,14 @@ footer {
   })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dea04926f94a41c29dbfbefcea918b8c"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function(){var n=document.querySelector('nav'),b=n&&n.querySelector('.nav-toggle'),m=document.getElementById('nav-menu');if(!b||!m)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+b.addEventListener('click',function(){set(!n.classList.contains('open'));});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target))set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>960&&n.classList.contains('open'))set(false);});})();
+</script>
 </body>
 </html>

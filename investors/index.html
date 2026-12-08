@@ -99,13 +99,30 @@ h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.15;
 .contact-sub { font-size: .95rem; color: var(--muted); margin-top: 10px; }
 footer { text-align: center; font-size: .875rem; color: var(--muted); padding: 24px; }
 footer a { color: var(--muted); display: inline-block; padding: 12px 4px; }
-@media (max-width: 860px) { nav { padding: 14px 20px; } .nav-links { gap: 14px; } .nav-links a:not(.nav-cta) { display: none; } .kpis, .done { grid-template-columns: repeat(2,1fr); } .stage, .links { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { nav { padding: 14px 20px; } .kpis, .done { grid-template-columns: repeat(2,1fr); } .stage, .links { grid-template-columns: 1fr; } }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 8px; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 footer .upd { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; } .links a:hover { transform: none; } }
 @media (max-width: 600px) { .d-only { display: none; } footer .upd { display: block; margin-top: 6px; } footer .sep { display: none; } }
 @media (max-width: 480px) { .kpis, .done { grid-template-columns: 1fr; } }
+
+/* MOBILE MENU */
+.nav-mobile { display: none; }
+@media (max-width: 860px) {
+  .nav-mobile { display: flex; align-items: center; gap: 10px; }
+  .nav-mobile .nav-cta { text-decoration: none; font-size: .9rem; padding: 12px 18px 14px; line-height: 1.2; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-toggle { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; padding: 0; }
+  .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  nav .nav-links { display: none; }
+  nav.open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; padding: 4px 24px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+  nav.open .nav-links a { display: block; padding: 14px 0; font-size: 1.05rem; color: var(--ink); border-bottom: 1px solid var(--line); }
+  nav.open .nav-links a:last-of-type { border-bottom: none; }
+  nav.open .nav-links a.nav-cta { display: none; }
+}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -116,7 +133,8 @@ footer .upd { white-space: nowrap; }
 <a class="skip-link" href="#main">Skip to content</a>
 <nav>
   <a href="/" class="logo">vYrda</a>
-  <div class="nav-links">
+  <div class="nav-mobile"><a href="mailto:stanislav@myvyrda.com?subject=vYrda%20%E2%80%94%20investor%20enquiry" class="nav-cta">Get in touch</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  <div class="nav-links" id="nav-menu">
     <a href="/">Home</a>
     <a href="#first-close">First close</a>
     <a href="#second-close">Second close</a>
@@ -314,5 +332,14 @@ footer .upd { white-space: nowrap; }
 </main>
 <footer>© 2026 vYrda · <a href="/">Home</a> · <a href="https://www.linkedin.com/company/myvyrda" target="_blank" rel="noopener">LinkedIn</a> · <a href="/privacy/">Privacy</a> <span class="upd"><span class="sep">· </span>Updated December 2026</span></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dea04926f94a41c29dbfbefcea918b8c"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function(){var n=document.querySelector('nav'),b=n&&n.querySelector('.nav-toggle'),m=document.getElementById('nav-menu');if(!b||!m)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+b.addEventListener('click',function(){set(!n.classList.contains('open'));});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target))set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>860&&n.classList.contains('open'))set(false);});})();
+</script>
 </body>
 </html>
