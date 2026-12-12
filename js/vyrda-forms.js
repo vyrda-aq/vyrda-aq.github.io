@@ -15,6 +15,8 @@
     '.vf-close:hover{background:#f3f4f6;color:#0a0a0a}',
     '.vf-title{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;letter-spacing:-.01em;margin:0 40px 8px 0;color:#0a0a0a}',
     '.vf-sub{margin:0 0 20px;color:#4b5563;font-size:1rem}',
+    '.vf-title+.vf-form{margin-top:16px}',
+    '.vf-btn .ico-bell{width:1.1em;height:1.1em;margin-right:.45em;flex-shrink:0}',
     '.vf-form{display:flex;flex-direction:column;gap:14px;margin:0}',
     '.vf-row{display:flex;gap:12px}.vf-row>.vf-field{flex:1;min-width:0}',
     '.vf-field{display:flex;flex-direction:column;gap:6px}',
@@ -58,13 +60,12 @@
       '<button type="button" class="vf-close" data-vf-close aria-label="Close">×</button>' +
       '<div class="vf-step">' +
       '<h2 class="vf-title" id="vf-waitlist-title">Join the waitlist</h2>' +
-      '<p class="vf-sub" id="vf-waitlist-sub">Early Bird pricing + exclusive colour panel.</p>' +
       '<form class="vf-form" method="post" action="https://zcv2-zcmp.maillist-manage.eu/weboptin.zc" target="vf-waitlist-sink" novalidate>' +
       '<div class="vf-field"><label class="vf-label" for="vf-wl-email">Email</label>' +
       '<input class="vf-input" type="email" id="vf-wl-email" name="CONTACT_EMAIL" autocomplete="email" placeholder="you@example.com" required aria-describedby="vf-wl-email-err">' +
       '<span class="vf-err" id="vf-wl-email-err"></span></div>' +
       hidden(ZC_HIDDEN) +
-      '<button class="vf-btn" type="submit">Join the waitlist</button>' +
+      '<button class="vf-btn" type="submit"><svg class="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Join the waitlist</button>' +
       '</form>' +
       '<p class="vf-note">No spam · <a href="/privacy/">Privacy notice</a></p>' +
       '</div>' +
