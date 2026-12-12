@@ -437,7 +437,12 @@ a.btn-primary { display: inline-flex; align-items: center; justify-content: cent
   border-radius: 100px; font-family: 'Outfit', sans-serif;
   font-size: .95rem; color: #fff; outline: none; transition: border-color .2s;
 }
-.cta-form input::placeholder { color: rgba(255,255,255,.25); }
+.cta-form input::placeholder { color: rgba(255,255,255,.55); }
+.cta-form button { border: 0; cursor: pointer; font-family: 'Outfit', sans-serif; }
+.cta-form button:focus-visible, .cta-form input:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+.cta-status { min-height: 1.5em; margin-top: 14px; font-size: .95rem; color: #86efac; }
+.zc-sink { position: absolute; width: 0; height: 0; border: 0; visibility: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .cta-form input:focus { border-color: #4ade80; }
 .hero-note a, .cta-note a { color: inherit; text-decoration: underline; padding: 8px 0; display: inline-block; }
 .cta-note { margin-top: 14px; font-size: .875rem; color: rgba(255,255,255,.6); }
@@ -542,7 +547,7 @@ footer {
     <h1 class="hero-title">The air you breathe<br>is <em>invisible.</em><br>Not anymore.</h1>
     <p class="hero-sub">vYrda is an ecosystem combining indoor + outdoor air quality monitoring, automatic ventilation control, and SaaS — giving every household complete control over the air they breathe.</p>
     <div class="hero-form">
-      <a class="btn-primary" href="mailto:stanislav@myvyrda.com?subject=vYrda%20waitlist&amp;body=Please%20add%20me%20to%20the%20vYrda%20waitlist.">Join the waitlist by email</a>
+      <a class="btn-primary" href="#waitlist">Join the waitlist</a>
     </div>
     <p class="hero-note">Early Bird pricing + exclusive colour panel · No spam · <a href="/privacy/">Privacy notice</a></p>
     <div class="hero-stats">
@@ -859,9 +864,26 @@ footer {
 <div class="cta-section" id="waitlist">
   <h2 class="cta-title">Ready to <em>see</em><br>what you breathe?</h2>
   <p class="cta-sub">Join the waitlist. Early Bird pricing + exclusive colour panel.</p>
-  <div class="cta-form">
-    <a class="btn-primary" href="mailto:stanislav@myvyrda.com?subject=vYrda%20waitlist&amp;body=Please%20add%20me%20to%20the%20vYrda%20waitlist.">Get early access by email</a>
-  </div>
+  <form class="cta-form" id="waitlist-form" method="post" action="https://zcv2-zcmp.maillist-manage.eu/weboptin.zc" target="zc-sink">
+    <label class="sr-only" for="wl-email">Email address</label>
+    <input type="email" id="wl-email" name="CONTACT_EMAIL" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="submitType" value="optinCustomView">
+    <input type="hidden" name="emailReportId" value="">
+    <input type="hidden" name="formType" value="QuickForm">
+    <input type="hidden" name="zx" value="14af5b65e3">
+    <input type="hidden" name="zcvers" value="2.0">
+    <input type="hidden" name="oldListIds" value="">
+    <input type="hidden" name="mode" value="OptinCreateView">
+    <input type="hidden" name="zcld" value="14382ac4e58304d1">
+    <input type="hidden" name="zctd" value="">
+    <input type="hidden" name="zc_trackCode" value="ZCFORMVIEW">
+    <input type="hidden" name="zc_formIx" value="3z6d0478c74269358f23b1c3621c20ab70fff69c3641d91d95d6a49cdc055921cd">
+    <input type="hidden" name="scriptless" value="yes">
+    <input type="hidden" name="zc_spmSubmit" value="ZCSPMSUBMIT">
+    <button class="btn-primary" type="submit">Join the waitlist</button>
+  </form>
+  <p class="cta-status" id="waitlist-status" role="status" aria-live="polite"></p>
+  <iframe name="zc-sink" title="Waitlist signup response" tabindex="-1" aria-hidden="true" class="zc-sink"></iframe>
   <p class="cta-note">No spam · Shipping to Europe, USA and Asia · <a href="/privacy/">Privacy notice</a></p>
 </div>
 </main>
@@ -912,6 +934,19 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
 document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target))set(false);});
 window.addEventListener('resize',function(){if(window.innerWidth>960&&n.classList.contains('open'))set(false);});})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('waitlist-form'); if(!f) return;
+  var s=document.getElementById('waitlist-status');
+  f.addEventListener('submit',function(){
+    var trap=f.querySelector('input[name="zc_spmSubmit"]'); if(trap) trap.remove();
+    setTimeout(function(){
+      s.textContent='Almost done. Check your inbox and click the link to confirm your address.';
+      f.reset();
+    },300);
+  });
+})();
 </script>
 </body>
 </html>
