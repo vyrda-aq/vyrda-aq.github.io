@@ -109,6 +109,11 @@
   .fund-amount { font-size: 12px; color: var(--dim); font-family: 'DM Mono','Courier New',monospace; }
   .safe-box { margin-top: 14px; padding: 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); line-height: 1.7; }
   .safe-box strong { color: #fff; }
+  .subscribe { text-align: center; margin-top: 48px; }
+  .subscribe-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 28px; border-radius: 100px; background: #15803d; color: #fff; font-weight: 500; font-size: 15px; text-decoration: none; transition: background .2s; }
+  .subscribe-btn:hover { background: #166534; }
+  .subscribe-btn:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+  @media print { .subscribe { display: none; } }
   footer { border-top: 1px solid var(--border); padding-top: 28px; margin-top: 56px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
   .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
   .footer-link-label { font-size: 9px; font-family: 'DM Mono','Courier New',monospace; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin-bottom: 2px; }
@@ -329,6 +334,10 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
   </div>
 </section>
 
+<div class="subscribe">
+  <a class="subscribe-btn" href="/#waitlist" data-vyrda-form="waitlist">Join the waitlist</a>
+</div>
+
 <footer>
   <div class="footer-links">
     <div><div class="footer-link-label">Pitch Deck</div><div class="footer-link-url"><a href="/deck.html" style="color:inherit">myvyrda.com/deck.html</a></div></div>
@@ -347,5 +356,6 @@ a.logo { text-decoration: none; color: inherit; display: inline-block; }
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dea04926f94a41c29dbfbefcea918b8c"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/js/vyrda-forms.js" defer></script>
 </body>
 </html>

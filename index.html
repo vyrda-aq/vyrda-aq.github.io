@@ -527,14 +527,14 @@ footer {
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo">vYrda</a>
-  <div class="nav-mobile"><a href="#waitlist" class="nav-cta">Join waitlist</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  <div class="nav-mobile"><a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist">Join waitlist</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
   <div class="nav-links" id="nav-menu">
     <a href="#problem">Problem</a>
     <a href="#solution">Solution</a>
     <a href="#forever">Forever Device</a>
     <a href="#team">Team</a>
     <a href="/investors/">For investors</a>
-    <a href="#waitlist" class="nav-cta">Join waitlist</a>
+    <a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist">Join waitlist</a>
   </div>
 </nav>
 
@@ -547,7 +547,7 @@ footer {
     <h1 class="hero-title">The air you breathe<br>is <em>invisible.</em><br>Not anymore.</h1>
     <p class="hero-sub">vYrda is an ecosystem combining indoor + outdoor air quality monitoring, automatic ventilation control, and SaaS — giving every household complete control over the air they breathe.</p>
     <div class="hero-form">
-      <a class="btn-primary" href="#waitlist">Join the waitlist</a>
+      <a class="btn-primary" href="#waitlist" data-vyrda-form="waitlist">Join the waitlist</a>
     </div>
     <p class="hero-note">Early Bird pricing + exclusive colour panel · No spam · <a href="/privacy/">Privacy notice</a></p>
     <div class="hero-stats">
@@ -948,5 +948,6 @@ window.addEventListener('resize',function(){if(window.innerWidth>960&&n.classLis
   });
 })();
 </script>
+<script src="/js/vyrda-forms.js" defer></script>
 </body>
 </html>
