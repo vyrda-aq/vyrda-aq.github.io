@@ -431,6 +431,7 @@ a.btn-primary .ico { width: 18px; height: 18px; margin-right: 8px; flex-shrink: 
 .cta-section > * { position: relative; z-index: 1; }
 .cta-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,4vw,3rem); color: #fff; letter-spacing: -.025em; margin-bottom: 14px; }
 .cta-title em { font-style: italic; color: #86efac; }
+.cta-title + .cta-form { margin-top: 32px; }
 .cta-sub { font-size: 1.12rem; color: rgba(255,255,255,.65); margin-bottom: 36px; }
 .cta-form { display: flex; justify-content: center; gap: 10px; max-width: 440px; margin: 0 auto; }
 .cta-form input {
@@ -865,7 +866,6 @@ footer {
 <!-- CTA -->
 <div class="cta-section" id="waitlist">
   <h2 class="cta-title">Ready to <em>see</em><br>what you breathe?</h2>
-  <p class="cta-sub">Join the waitlist.</p>
   <form class="cta-form" id="waitlist-form" method="post" action="https://zcv2-zcmp.maillist-manage.eu/weboptin.zc" target="zc-sink">
     <label class="sr-only" for="wl-email">Email address</label>
     <input type="email" id="wl-email" name="CONTACT_EMAIL" placeholder="you@example.com" autocomplete="email" required>
