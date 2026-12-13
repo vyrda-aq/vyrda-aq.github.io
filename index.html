@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="vYrda">
 <meta property="og:title" content="vYrda — Sensors that measure, explain and fix the air in your home — automatically">
-<meta property="og:description" content="CO₂, PM2.5, VOC, NOx and more at a glance. Colour zones, Home Assistant integration, automatic ventilation. Join the waitlist.">
+<meta property="og:description" content="CO₂, PM2.5, VOC, NOx and more at a glance. Colour zones, Home Assistant integration, automatic ventilation. Get updates.">
 <meta property="og:url" content="https://myvyrda.com/">
 <meta property="og:image" content="https://myvyrda.com/images/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -135,6 +135,7 @@ a.hero-badge { text-decoration: none; }
 }
 .btn-primary:hover { background: #166534; transform: translateY(-1px); }
 a.btn-primary { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.ico-bell { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: .45em; flex-shrink: 0; }
 a.btn-primary .ico { width: 18px; height: 18px; margin-right: 8px; flex-shrink: 0; }
 
 .hero-note { font-size: .875rem; color: rgba(255,255,255,.6); animation: fadeUp .6s .4s ease both; }
@@ -430,6 +431,7 @@ a.btn-primary .ico { width: 18px; height: 18px; margin-right: 8px; flex-shrink: 
 .cta-section > * { position: relative; z-index: 1; }
 .cta-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,4vw,3rem); color: #fff; letter-spacing: -.025em; margin-bottom: 14px; }
 .cta-title em { font-style: italic; color: #86efac; }
+.cta-title + .cta-form { margin-top: 32px; }
 .cta-sub { font-size: 1.12rem; color: rgba(255,255,255,.65); margin-bottom: 36px; }
 .cta-form { display: flex; justify-content: center; gap: 10px; max-width: 440px; margin: 0 auto; }
 .cta-form input {
@@ -528,14 +530,14 @@ footer {
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo">vYrda</a>
-  <div class="nav-mobile"><a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist">Join waitlist</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  <div class="nav-mobile"><a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist"><svg class="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Get updates</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div>
   <div class="nav-links" id="nav-menu">
     <a href="#problem">Problem</a>
     <a href="#solution">Solution</a>
     <a href="#forever">Forever Device</a>
     <a href="#team">Team</a>
     <a href="/investors/">For investors</a>
-    <a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist">Join waitlist</a>
+    <a href="#waitlist" class="nav-cta" data-vyrda-form="waitlist"><svg class="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Get updates</a>
   </div>
 </nav>
 
@@ -548,9 +550,9 @@ footer {
     <h1 class="hero-title">The air you breathe<br>is <em>invisible.</em><br>Not anymore.</h1>
     <p class="hero-sub">vYrda is an ecosystem combining indoor + outdoor air quality monitoring, automatic ventilation control, and SaaS — giving every household complete control over the air they breathe.</p>
     <div class="hero-form">
-      <a class="btn-primary" href="#waitlist" data-vyrda-form="waitlist">Join the waitlist</a>
+      <a class="btn-primary" href="#waitlist" data-vyrda-form="waitlist"><svg class="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Get updates</a>
     </div>
-    <p class="hero-note">Early Bird pricing + exclusive colour panel · No spam · <a href="/privacy/">Privacy notice</a></p>
+    <p class="hero-note">No spam · <a href="/privacy/">Privacy notice</a></p>
     <div class="hero-stats">
       <div><div class="hs-num">8</div><div class="hs-label">Precision sensors</div></div>
       <div class="hs-div"></div>
@@ -864,7 +866,6 @@ footer {
 <!-- CTA -->
 <div class="cta-section" id="waitlist">
   <h2 class="cta-title">Ready to <em>see</em><br>what you breathe?</h2>
-  <p class="cta-sub">Join the waitlist. Early Bird pricing + exclusive colour panel.</p>
   <form class="cta-form" id="waitlist-form" method="post" action="https://zcv2-zcmp.maillist-manage.eu/weboptin.zc" target="zc-sink">
     <label class="sr-only" for="wl-email">Email address</label>
     <input type="email" id="wl-email" name="CONTACT_EMAIL" placeholder="you@example.com" autocomplete="email" required>
@@ -881,11 +882,11 @@ footer {
     <input type="hidden" name="zc_formIx" value="3z6d0478c74269358f23b1c3621c20ab70fff69c3641d91d95d6a49cdc055921cd">
     <input type="hidden" name="scriptless" value="yes">
     <input type="hidden" name="zc_spmSubmit" value="ZCSPMSUBMIT">
-    <button class="btn-primary" type="submit">Join the waitlist</button>
+    <button class="btn-primary" type="submit"><svg class="ico-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Get updates</button>
   </form>
   <p class="cta-status" id="waitlist-status" role="status" aria-live="polite"></p>
   <iframe name="zc-sink" title="Waitlist signup response" tabindex="-1" aria-hidden="true" class="zc-sink"></iframe>
-  <p class="cta-note">No spam · Shipping to Europe, USA and Asia · <a href="/privacy/">Privacy notice</a></p>
+  <p class="cta-note">No spam · <a href="/privacy/">Privacy notice</a></p>
 </div>
 </main>
 
