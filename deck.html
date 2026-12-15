@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>vYrda — Investor Deck</title>
+<title>vYrda — Investor Deck · Pre-seed $856K</title>
+<meta name="description" content="vYrda pitch deck: pre-seed $856K on a post-money SAFE, first close $56K. December 2026.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -395,10 +396,12 @@ html, body {
       slide.classList.add('fade');
       setTimeout(function () {
         slide.src = BASE + 'slide' + n + '.png';
+        slide.alt = 'vYrda pitch deck, slide ' + n + ' of ' + TOTAL;
         slide.classList.remove('fade');
       }, 80);
     } else {
       slide.src = BASE + 'slide' + n + '.png';
+      slide.alt = 'vYrda pitch deck, slide ' + n + ' of ' + TOTAL;
     }
     curEl.textContent = n;
     var pct = TOTAL > 1 ? ((n - 1) / (TOTAL - 1)) * 100 : 100;
@@ -413,6 +416,7 @@ html, body {
   function openFS(n) {
     fsPage = n;
     fsImg.src = BASE + 'slide' + n + '.png';
+    fsImg.alt = 'vYrda pitch deck, slide ' + n + ' of ' + TOTAL;
     updateFSBar();
     fsOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -427,6 +431,7 @@ html, body {
     n = Math.max(1, Math.min(TOTAL, n));
     fsPage = n;
     fsImg.src = BASE + 'slide' + n + '.png';
+    fsImg.alt = 'vYrda pitch deck, slide ' + n + ' of ' + TOTAL;
     updateFSBar();
   }
 
